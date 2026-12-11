@@ -1,601 +1,984 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
 <title>코팅반 통합 관리 시스템</title>
 <link rel="preconnect" href="https://fonts.googleapis.com/">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ══════════════════════════════════════════════════════════════
+   코팅반 통합관리 시스템 · Pro Navy Design System
+   (coat-m / 코팅반 Note 와 한 세트: 딥네이비 + 코발트)
+   ══════════════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 
-:root {
-  --bg:        #eef0f5;
-  --bg2:       #f5f6fa;
-  --bg3:       #e2e5ee;
-  --surface:   #ffffff;
-  --border:    #dde1eb;
-  --border2:   #c4c9d8;
-  --text:      #1a2035;
-  --text2:     #56617a;
-  --text3:     #98a0b8;
-  --sb:        #1c2840;
-  --sb2:       #243252;
-  --sb-text:   #c0cade;
-  --sb-muted:  #68788e;
-  --sb-hover:  rgba(255,255,255,0.07);
-  --sb-line:   rgba(255,255,255,0.07);
-  --blue:      #3a65ac;
-  --blue-lt:   #4d7bc5;
-  --blue-dim:  rgba(58,101,172,0.10);
-  --blue-glow: rgba(58,101,172,0.22);
-  --red:       #b03c3c;
-  --green:     #4e8a70;
-  --sidebar-w: 240px;
-  --tr-eq:     #dd6b20;
-  --tr-sol:    #3182ce;
-  --tr-proc:   #38a169;
+:root{
+  --navy-950:#080e1a; --navy-900:#0f172a; --navy-800:#16233c; --navy-700:#1e293b; --navy-600:#334155;
+  --cobalt:#2563eb; --cobalt-700:#1d4ed8; --cobalt-50:#eff4ff; --cobalt-100:#dbe6fe;
+  --bg:#f4f6fa; --surface:#ffffff; --surface-2:#f8fafc; --surface-3:#eef2f8;
+  --border:#e2e8f0; --border-2:#cfd8e6;
+  --text:#0f172a; --text-2:#475569; --text-3:#94a3b8;
+  --rose:#e11d48; --rose-700:#be123c; --rose-50:#fff1f5; --rose-100:#ffe0e8;
+  --ok:#0f9d6e; --ok-50:#e8f8f1;
+  --eq:#ea580c; --eq-50:#fff3ea;
+  --sol:#2563eb; --sol-50:#eff5ff;
+  --proc:#0f9d6e; --proc-50:#eafaf3;
+  --sidebar-w:266px; --topbar-h:64px;
+  --r-xs:6px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px;
+  --sh-xs:0 1px 2px rgba(15,23,42,.05);
+  --sh-sm:0 1px 2px rgba(15,23,42,.04), 0 6px 14px -10px rgba(15,23,42,.16);
+  --sh-md:0 2px 4px rgba(15,23,42,.03), 0 14px 30px -20px rgba(15,23,42,.30);
+  --sh-lg:0 30px 70px -34px rgba(9,15,30,.55);
+  --font:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 10px; }
+html,body{height:100%;}
+body{
+  font-family:var(--font); background:var(--bg); color:var(--text);
+  display:flex; height:100vh; overflow:hidden;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  font-feature-settings:"tnum" 0;
+}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#d2dae8;border-radius:10px;border:2px solid transparent;background-clip:padding-box;}
+::-webkit-scrollbar-thumb:hover{background:#b9c4d6;background-clip:padding-box;}
 
-body {
-  font-family: 'Malgun Gothic', '맑은 고딕', -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  display: flex;
-  height: 100vh;
-  overflow: hidden;
+/* 인라인 SVG 라인 아이콘 공통 */
+.ic{width:16px;height:16px;flex-shrink:0;display:inline-block;vertical-align:middle;
+  fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ic-sm{width:14px;height:14px;}
+.ic-lg{width:20px;height:20px;}
+
+/* ═══════════ SIDEBAR ═══════════ */
+.sidebar{
+  width:var(--sidebar-w); flex:0 0 var(--sidebar-w); display:flex; flex-direction:column;
+  background:linear-gradient(180deg,#0f172a 0%,#111c31 52%,#1e293b 100%);
+  color:#cbd5e1; position:relative; z-index:30;
+}
+.sidebar::before{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(120% 55% at 0% 0%,rgba(37,99,235,.26),transparent 62%);
+}
+.sidebar::after{
+  content:''; position:absolute; left:0; right:0; bottom:0; height:220px; pointer-events:none;
+  background:radial-gradient(90% 100% at 100% 100%,rgba(99,102,241,.14),transparent 70%);
+}
+.sb-brand{
+  display:flex; align-items:center; gap:12px; padding:22px 20px 20px;
+  border-bottom:1px solid rgba(255,255,255,.07); position:relative; z-index:1;
+}
+.sb-logo{display:flex; flex-shrink:0; cursor:pointer; transition:transform .16s;}
+.sb-logo:hover{transform:translateY(-1px);}
+.sb-logo img{
+  display:block; border-radius:11px !important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.20), 0 10px 22px -10px rgba(0,0,0,.75);
+}
+.sb-brand-title{font-size:14.5px; font-weight:800; color:#f1f5f9; letter-spacing:-.3px; white-space:nowrap; line-height:1.15;}
+.sb-brand-sub{
+  margin-top:4px; font-family:var(--mono); font-size:8.5px; font-weight:600;
+  letter-spacing:.17em; color:#7f8ea8; white-space:nowrap;
+}
+.sb-nav{flex:1; overflow-y:auto; padding:18px 14px 10px; position:relative; z-index:1;}
+.sb-label{
+  font-size:10px; font-weight:800; letter-spacing:.15em; color:#64748b;
+  padding:0 11px; margin-bottom:10px;
+}
+.nav-btn{
+  position:relative; display:flex; align-items:center; gap:11px; width:100%;
+  padding:8px 10px; margin-bottom:6px; border:1px solid transparent; border-radius:11px;
+  background:transparent; color:#b6c2d6;
+  font-family:inherit; font-size:13.5px; font-weight:600; letter-spacing:-.2px;
+  cursor:pointer; text-align:left;
+  transition:background .16s, color .16s, border-color .16s;
+}
+.nav-btn:hover{background:rgba(255,255,255,.06); color:#fff;}
+.nav-btn:focus-visible{outline:2px solid #60a5fa; outline-offset:2px;}
+.nav-icon{
+  flex-shrink:0; width:32px; height:32px; border-radius:9px;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(255,255,255,.07); color:#cbd5e1;
+  transition:background .16s, color .16s, box-shadow .16s;
+}
+.nav-icon .ic{width:17px; height:17px;}
+.nav-txt{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.nav-badge{
+  min-width:22px; padding:2px 7px; border-radius:999px;
+  background:rgba(255,255,255,.10); color:#cbd5e1;
+  font-size:11px; font-weight:700; text-align:center;
+  font-variant-numeric:tabular-nums; line-height:1.4;
+}
+.nav-btn.active{
+  background:rgba(37,99,235,.18);
+  border-color:rgba(96,165,250,.30); color:#fff;
+}
+.nav-btn.active .nav-icon{
+  background:var(--cobalt); color:#fff;
+}
+.nav-btn.active .nav-badge{background:var(--cobalt); color:#fff;}
+.nav-btn:hover .nav-badge{background:rgba(255,255,255,.20); color:#fff;}
+.sb-backdrop{display:none;}
+
+/* ═══════════ MAIN / TOPBAR ═══════════ */
+.main{flex:1; min-width:0; display:flex; flex-direction:column; overflow:hidden; background:var(--bg);}
+.topbar{
+  height:var(--topbar-h); flex-shrink:0; display:flex; align-items:center; gap:16px;
+  padding:0 28px; background:rgba(255,255,255,.92);
+  -webkit-backdrop-filter:saturate(180%) blur(10px); backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--border); position:relative; z-index:20;
+}
+.topbar-menu{
+  display:none; align-items:center; justify-content:center;
+  width:36px; height:36px; border-radius:10px; border:1px solid var(--border);
+  background:var(--surface); color:var(--text-2); cursor:pointer; flex-shrink:0;
+}
+.topbar-menu:hover{background:var(--surface-2); color:var(--text);}
+.topbar-head{display:flex; flex-direction:column; gap:2px; flex:1; min-width:0;}
+.topbar-title{
+  font-size:17px; font-weight:800; letter-spacing:-.45px; color:var(--text);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.topbar-crumb{font-size:11px; font-weight:500; color:var(--text-3); letter-spacing:-.1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.topbar-right{display:flex; align-items:center; gap:8px; flex-shrink:0;}
+.topbar-chip{
+  padding:6px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--border);
+  font-size:12px; font-weight:700; color:var(--text-2); font-variant-numeric:tabular-nums;
+}
+.topbar-clock{
+  padding:6px 12px; border-radius:999px; background:var(--navy-900); border:1px solid #1e293b;
+  color:#e2e8f0; font-size:12px; font-weight:700; letter-spacing:.03em;
+  font-variant-numeric:tabular-nums; font-family:var(--mono);
 }
 
-/* ════ SIDEBAR ════ */
-.sidebar {
-  width: var(--sidebar-w); flex-shrink: 0;
-  background: var(--sb);
-  display: flex; flex-direction: column;
-  overflow-y: auto;
-}
-.sb-top {
-  padding: 22px 10px 0;
-  display: flex; flex-direction: column; gap: 2px;
-  flex: 1;
-}
-.sb-logo {
-  font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
-  display: flex; align-items: center; justify-content: center; gap: 12px;
-  padding: 14px 14px;
-  margin: 0 0 16px;
-}
-.sb-logo-text { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
-.sb-logo-title { font-size: 14px; font-weight: 700; color: #e8edf5; letter-spacing: 0.2px; white-space: nowrap; }
-.sb-logo-subtitle { font-size: 10px; color: #9aabc4; font-weight: 600; letter-spacing: 0.4px; white-space: nowrap; }
-.sb-logo-mark {
-  width: 32px; height: 32px; border-radius: 9px;
-  background: var(--blue); display: flex; align-items: center; justify-content: center;
-  font-size: 14px; flex-shrink: 0;
-}
-.sb-section {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.3px;
-  color: var(--sb-muted); padding: 12px 14px 8px;
-  margin: 12px 0 8px; border-top: 1px solid var(--sb-line);
-}
-.nav-btn {
-  display: flex; align-items: center; gap: 12px;
-  padding: 11px 13px; border-radius: 12px;
-  border: 1.25px solid transparent; background: rgba(255,255,255,0.035);
-  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
-  color: var(--sb-text);
-  font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; font-size: 13px; font-weight: 600;
-  cursor: pointer; text-align: left; width: 100%;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
-  margin-bottom: 10px;
-}
-.nav-btn .nav-icon {
-  width: 32px; height: 32px; border-radius: 9px;
-  background: rgba(255,255,255,0.06);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 15px; flex-shrink: 0;
-}
-.nav-btn:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); color: #fff; }
-.nav-btn.active { background: rgba(255,255,255,0.05); color: #fff; font-weight: 700; border-color: rgba(255,255,255,0.85); }
-.nav-btn.active .nav-icon { background: var(--blue-dim); }
-.nav-btn.active:hover { background: rgba(255,255,255,0.07); }
-.nav-badge {
-  margin-left: auto; margin-right: -6px; background: rgba(255,255,255,0.1);
-  color: var(--sb-text); font-size: 11px; font-weight: 700;
-  padding: 3px 9px; border-radius: 6px; min-width: 20px; text-align: center;
-}
-.nav-btn.active .nav-badge, .nav-btn:hover .nav-badge { background: var(--blue); color: #fff; }
+/* ═══════════ PAGES ═══════════ */
+.pages{flex:1; overflow-y:auto; overflow-x:hidden; padding:26px 28px 44px;}
+.page{display:none;}
+.page.active{display:block; animation:fadeUp .26s ease;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(7px);} to{opacity:1; transform:none;}}
+.page-hd{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:20px;}
+.page-hd h1{font-size:21px; font-weight:800; letter-spacing:-.6px; color:var(--text); line-height:1.2;}
+.page-hd p{margin-top:5px; font-size:12.5px; font-weight:400; color:var(--text-3); letter-spacing:-.1px;}
 
-.sb-bottom {
-  padding: 14px 10px;
-  border-top: 1px solid var(--sb-line);
-  display: flex; flex-direction: column; gap: 8px;
+/* ═══════════ STAT CARDS ═══════════ */
+.stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:18px;}
+.stat-card{
+  position:relative; overflow:hidden; display:flex; align-items:center; gap:14px;
+  padding:16px 18px; background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-lg); box-shadow:var(--sh-xs);
+}
+.stat-card::after{
+  content:''; position:absolute; right:-40px; top:-46px; width:104px; height:104px;
+  border-radius:50%; background:radial-gradient(circle at 60% 60%,rgba(37,99,235,.13),rgba(37,99,235,0) 70%);
+}
+.stat-icon{
+  position:relative; z-index:1; flex-shrink:0; width:42px; height:42px; border-radius:13px;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--cobalt-50); color:var(--cobalt);
+}
+.stat-icon .ic{width:19px; height:19px;}
+.stat-body{position:relative; z-index:1; min-width:0;}
+.stat-num{
+  font-size:23px; font-weight:800; letter-spacing:-.9px; line-height:1.1; color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+.stat-label{margin-top:3px; font-size:11.5px; font-weight:700; color:var(--text-2); letter-spacing:-.2px; white-space:nowrap;}
+.stat-card[data-tone="rose"] .stat-icon{background:var(--rose-50); color:var(--rose);}
+.stat-card[data-tone="rose"]::after{background:radial-gradient(circle at 60% 60%,rgba(225,29,72,.13),rgba(225,29,72,0) 70%);}
+.stat-card[data-tone="amber"] .stat-icon{background:#fff7ed; color:#ea580c;}
+.stat-card[data-tone="amber"]::after{background:radial-gradient(circle at 60% 60%,rgba(234,88,12,.13),rgba(234,88,12,0) 70%);}
+.stat-card[data-tone="slate"] .stat-icon{background:var(--surface-3); color:#64748b;}
+.stat-card[data-tone="slate"]::after{background:radial-gradient(circle at 60% 60%,rgba(100,116,139,.12),rgba(100,116,139,0) 70%);}
+
+/* ═══════════ FORM PANEL ═══════════ */
+.form-panel{
+  display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end;
+  padding:18px 20px; margin-bottom:14px; background:var(--surface);
+  border:1px solid var(--border); border-radius:var(--r-lg); box-shadow:var(--sh-xs);
+}
+.form-group{display:flex; flex-direction:column; gap:6px; flex:1 1 150px; min-width:140px; max-width:100%;}
+.form-group > label{
+  font-size:11px; font-weight:800; letter-spacing:.01em; color:var(--text-2); padding-left:2px;
+}
+.form-group.wide{flex:2 1 260px;}
+.form-group.btn-cell{flex:0 0 auto; align-items:flex-end; justify-content:flex-end; margin-left:auto;}
+.f-input,.f-select{
+  width:100%; height:40px; padding:0 12px; background:var(--surface-2);
+  border:1px solid var(--border-2); border-radius:10px; color:var(--text);
+  font-family:inherit; font-size:13.5px; font-weight:500;
+  transition:border-color .16s, box-shadow .16s, background .16s;
+}
+.f-input::placeholder{color:#a9b4c6; font-weight:400;}
+.f-input:hover,.f-select:hover{border-color:#bcc8db;}
+.f-input:focus,.f-select:focus{outline:none; background:#fff; border-color:var(--cobalt); box-shadow:0 0 0 3px rgba(37,99,235,.13);}
+.f-select{cursor:pointer;}
+.select-wrap{position:relative;}
+.select-wrap::after{
+  content:''; position:absolute; right:14px; top:50%; width:7px; height:7px;
+  border-right:1.7px solid var(--text-3); border-bottom:1.7px solid var(--text-3);
+  transform:translateY(-70%) rotate(45deg); pointer-events:none;
+}
+.select-wrap .f-select{appearance:none; -webkit-appearance:none; padding-right:34px;}
+input[type="date"]::-webkit-calendar-picker-indicator{opacity:.45; cursor:pointer;}
+input[type="date"]::-webkit-calendar-picker-indicator:hover{opacity:.8;}
+
+/* ═══════════ BUTTONS ═══════════ */
+.btn-primary,.btn-soft,.btn-outline,.btn-excel,.btn-ghost{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  height:40px; padding:0 17px; border-radius:10px; border:1px solid transparent;
+  font-family:inherit; font-size:13px; font-weight:700; letter-spacing:-.2px;
+  cursor:pointer; white-space:nowrap; transition:background .16s, border-color .16s, color .16s, box-shadow .16s, transform .08s;
+}
+.btn-primary{
+  background:var(--cobalt); color:#fff; border-color:var(--cobalt-700);
+  box-shadow:var(--sh-xs);
+}
+.btn-primary:hover{background:var(--cobalt-700); border-color:#1e40af;}
+.btn-primary:active{background:var(--cobalt-700); transform:translateY(1px); box-shadow:none;}
+.btn-primary .ic{width:16px; height:16px;}
+.btn-soft{background:var(--cobalt-50); color:var(--cobalt-700); border-color:var(--cobalt-100);}
+.btn-soft:hover{background:#e3edff;}
+.btn-outline{background:var(--surface); color:var(--text-2); border-color:var(--border-2);}
+.btn-outline:hover{background:var(--surface-2); color:var(--text);}
+.btn-excel{background:#f1faf5; color:#0d7a4d; border-color:#cfe9db;}
+.btn-excel:hover{background:#e6f6ee;}
+.btn-excel .ic,.btn-soft .ic{width:15px; height:15px;}
+.btn-ghost{background:transparent; color:var(--text-3); border-color:transparent; height:34px; padding:0 10px; font-size:12.5px;}
+.btn-ghost:hover{background:var(--surface-2); color:var(--text-2);}
+.btn-sm{height:34px; padding:0 13px; font-size:12.5px; border-radius:9px;}
+.btn-sm .ic{width:14px; height:14px;}
+
+/* ═══════════ TABLE BAR / TABLE ═══════════ */
+.tbl-bar{display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;}
+.search-box{position:relative; flex:1; max-width:360px; min-width:180px;}
+.search-box > .ic{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:15px; height:15px; color:var(--text-3); pointer-events:none;}
+.tbl-search{
+  width:100%; height:40px; padding:0 12px 0 36px; background:var(--surface);
+  border:1px solid var(--border-2); border-radius:10px; color:var(--text);
+  font-family:inherit; font-size:13px; font-weight:500; transition:border-color .16s, box-shadow .16s;
+}
+.tbl-search::placeholder{color:#a9b4c6; font-weight:400;}
+.tbl-search:focus{outline:none; border-color:var(--cobalt); box-shadow:0 0 0 3px rgba(37,99,235,.13);}
+.tbl-count{margin-left:auto; font-size:12px; font-weight:700; color:var(--text-3); font-variant-numeric:tabular-nums; letter-spacing:-.1px;}
+.tbl-wrap{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg);
+  overflow:hidden; box-shadow:var(--sh-xs);
+}
+.tbl-scroll{overflow-x:auto;}
+table{width:100%; border-collapse:collapse;}
+thead{background:var(--surface-2);}
+th{
+  padding:12px 18px; text-align:left; font-size:10.5px; font-weight:800;
+  letter-spacing:.07em; text-transform:uppercase; color:var(--text-3);
+  border-bottom:1px solid var(--border); white-space:nowrap;
+}
+td{padding:13px 18px; font-size:13.5px; font-weight:500; color:var(--text); border-bottom:1px solid var(--border); vertical-align:middle;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr{transition:background .12s;}
+tbody tr:hover td{background:#fbfcff;}
+td.actions{text-align:right; white-space:nowrap;}
+tbody tr:hover td.actions .icon-btn{opacity:1;}
+.tbl-empty,.tr-empty-state{padding:52px 20px; text-align:center; color:var(--text-3); font-size:13px; font-weight:600;}
+.empty-state{padding:52px 20px; text-align:center; color:var(--text-3);}
+.empty-state .ic{width:34px; height:34px; color:#c3cddd; stroke-width:1.5; margin-bottom:10px;}
+.empty-state p{font-size:13px; font-weight:600;}
+
+/* ═══════════ BADGES / ICON BUTTONS ═══════════ */
+.badge{
+  display:inline-flex; align-items:center; gap:5px; padding:4px 9px;
+  border-radius:7px; font-size:11.5px; font-weight:700; letter-spacing:-.1px; white-space:nowrap;
+}
+.ba{background:var(--cobalt-50); color:var(--cobalt-700); border:1px solid var(--cobalt-100);}
+.bc{background:var(--rose-50); color:var(--rose-700); border:1px solid var(--rose-100);}
+.bs{background:var(--ok-50); color:#0b7a56; border:1px solid #c9ecdd;}
+.bw{background:#fff8eb; color:#b45309; border:1px solid #fde8c0;}
+.bp{background:#f5f3ff; color:#6d28d9; border:1px solid #e7e0ff;}
+.icon-btn{
+  display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px;
+  border-radius:8px; border:1px solid transparent; background:transparent; cursor:pointer;
+  transition:background .14s, color .14s, border-color .14s, opacity .14s;
+}
+.icon-btn + .icon-btn{margin-left:5px;}
+.icon-btn .ic{width:15px; height:15px;}
+.icon-btn.edit{color:var(--cobalt); background:var(--cobalt-50); border-color:var(--cobalt-100);}
+.icon-btn.edit:hover{background:#deeaff;}
+.icon-btn.del{color:var(--rose-700); background:var(--rose-50); border-color:var(--rose-100);}
+.icon-btn.del:hover{background:#ffe0e8;}
+
+/* ═══════════ CALENDAR ═══════════ */
+.today-banner{
+  position:relative; overflow:hidden; display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px;
+  padding:16px 20px; margin-bottom:16px; border-radius:var(--r-lg); border:1px solid #1b2b47;
+  background:linear-gradient(115deg,#0f172a 0%,#152340 46%,#1e3a8a 100%);
+  box-shadow:var(--sh-md); color:#dbe4f3;
+}
+.today-banner::after{
+  content:''; position:absolute; right:-60px; top:-80px; width:260px; height:260px; border-radius:50%;
+  background:radial-gradient(circle,rgba(96,165,250,.30),transparent 68%); pointer-events:none;
+}
+.today-banner-hd{
+  position:relative; z-index:1; display:flex; align-items:center; gap:9px;
+  font-size:13px; font-weight:800; letter-spacing:-.2px; color:#fff; flex-shrink:0;
+}
+.today-banner-hd .ic{width:17px; height:17px; color:#93c5fd;}
+.today-banner-hd .sep{width:1px; height:16px; background:rgba(255,255,255,.18); margin:0 2px;}
+#today-schedule-list{position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:7px; align-items:center; flex:1; min-width:0;}
+.today-none{font-size:12px; font-weight:600; color:#8fa3bf;}
+.today-chip{
+  display:inline-flex; align-items:center; gap:6px; max-width:100%;
+  padding:6px 11px; border-radius:8px; font-size:11.5px; font-weight:700; letter-spacing:-.2px;
+  background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.15); color:#e9effb;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.today-chip.att{background:rgba(244,63,94,.18); border-color:rgba(251,113,133,.42); color:#ffe4ea;}
+.today-chip .tag{font-size:9.5px; font-weight:800; letter-spacing:.04em; opacity:.62; text-transform:uppercase;}
+
+.cal-wrap{
+  padding:20px 22px 22px; background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-lg); box-shadow:var(--sh-xs); margin-bottom:18px;
+}
+.cal-hd{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--border);}
+.cal-title{font-size:18px; font-weight:800; letter-spacing:-.6px; color:var(--text); font-variant-numeric:tabular-nums;}
+.cal-nav{display:flex; align-items:center; gap:6px;}
+.cal-nav-btn{
+  width:34px; height:34px; display:flex; align-items:center; justify-content:center;
+  border-radius:9px; border:1px solid var(--border); background:var(--surface);
+  color:var(--text-2); cursor:pointer; transition:background .14s, color .14s, border-color .14s;
+}
+.cal-nav-btn:hover{background:var(--cobalt-50); border-color:var(--cobalt-100); color:var(--cobalt);}
+.cal-nav-btn .ic{width:16px; height:16px;}
+.btn-today{
+  height:34px; padding:0 14px; border-radius:9px; border:1px solid var(--border-2);
+  background:var(--surface-2); color:var(--text-2); font-family:inherit;
+  font-size:12.5px; font-weight:800; cursor:pointer; transition:background .14s, color .14s, border-color .14s;
+}
+.btn-today:hover{background:var(--cobalt); border-color:var(--cobalt); color:#fff;}
+.cal-legend{display:flex; align-items:center; gap:12px; margin-left:6px; padding-left:12px; border-left:1px solid var(--border);}
+.cal-legend span{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:700; color:var(--text-3);}
+.cal-legend i{width:7px; height:7px; border-radius:2px; display:block;}
+
+.cal-week-row{display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-bottom:8px;}
+.cal-week-lbl{text-align:center; font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--text-3); padding:3px 0;}
+.cal-week-lbl.sun{color:#e11d48;}
+.cal-week-lbl.sat{color:var(--cobalt);}
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); grid-auto-rows:minmax(98px,auto); gap:8px;}
+.cal-cell{
+  min-height:98px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px;
+  padding:7px 8px 8px; overflow:hidden; transition:border-color .14s, box-shadow .14s, background .14s;
+}
+.cal-cell:hover{border-color:var(--border-2); background:#fff; box-shadow:var(--sh-xs);}
+.cal-cell.today{border-color:var(--cobalt); background:linear-gradient(180deg,#eff4ff,#fff 72%); box-shadow:0 0 0 2px rgba(37,99,235,.11);}
+.cal-cell.other{background:#f7f9fc; border-color:#eef2f7; opacity:.45; pointer-events:none;}
+.cell-top{display:flex; align-items:center; justify-content:space-between; gap:4px; margin-bottom:5px; min-height:22px;}
+.cell-num{font-size:12px; font-weight:700; color:var(--text-2); font-variant-numeric:tabular-nums; line-height:1.2;}
+.cell-num.sun{color:#e11d48;}
+.cell-num.sat{color:var(--cobalt);}
+.cell-num.today-num{
+  display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px;
+  padding:0 6px; border-radius:7px; background:var(--cobalt); color:#fff; font-weight:800;
+}
+.cal-ev{
+  display:block; padding:2px 6px; margin-top:3px; border-radius:5px; border-left:3px solid transparent;
+  font-size:10.5px; font-weight:700; line-height:1.45; letter-spacing:-.15px;
+  white-space:normal; word-break:keep-all; overflow-wrap:anywhere; cursor:pointer; transition:filter .14s;
+}
+.cal-ev:hover{filter:brightness(.96);}
+.cal-ev-att{background:#fff0f5; border-left-color:#ec4899; color:#9d174d;}
+.cal-ev-att.miss{background:#fee2e2; border-left-color:#dc2626; color:#b91c1c;}
+.ev-edu{background:#eff6ff; border-left-color:#3b82f6; color:#1e40af;}
+.ev-meet{background:#fff8eb; border-left-color:#f59e0b; color:#92400e;}
+.ev-sch{background:#ecfdf3; border-left-color:#22c55e; color:#15803d;}
+.ev-etc{background:#f5f3ff; border-left-color:#a78bfa; color:#6d28d9;}
+
+/* ═══════════ TROUBLE ═══════════ */
+.tr-stat-bar{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;}
+.tr-stat-pill{
+  display:flex; align-items:center; gap:9px; padding:10px 16px; background:var(--surface);
+  border:1px solid var(--border); border-radius:12px; box-shadow:var(--sh-xs);
+  font-size:12px; font-weight:700; color:var(--text-2); letter-spacing:-.2px;
+}
+.tr-stat-dot{width:8px; height:8px; border-radius:50%; flex-shrink:0;}
+.tr-cnt{font-size:15px; font-weight:800; color:var(--text); font-variant-numeric:tabular-nums; letter-spacing:-.4px;}
+.tr-cnt::after{content:'건'; margin-left:1px; font-size:10.5px; font-weight:700; color:var(--text-3);}
+.tr-toolbar{display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;}
+.tr-toolbar .tr-count{margin-left:auto; font-size:12px; font-weight:700; color:var(--text-3); font-variant-numeric:tabular-nums;}
+
+.tr-form-panel{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg);
+  overflow:hidden; box-shadow:var(--sh-xs); display:flex; flex-direction:column;
+}
+.form-section{padding:20px 24px; border-bottom:1px solid var(--border);}
+.edit-modal-body .tr-form-panel{
+  border:none; box-shadow:none; border-radius:0; background:transparent; overflow:visible;
+}
+.edit-modal-body .form-section{padding:0 0 20px; margin-bottom:20px;}
+.edit-modal-body .form-section:last-child{padding-bottom:0; margin-bottom:0;}
+.form-section:last-child{border-bottom:none;}
+.section-label{
+  display:flex; align-items:center; gap:7px; font-size:10.5px; font-weight:800;
+  letter-spacing:.06em; text-transform:uppercase; color:var(--cobalt-700); margin-bottom:14px;
+}
+.section-label .ic{width:14px; height:14px;}
+.tr-field{display:flex; flex-direction:column; gap:6px;}
+.tr-field > label{font-size:11.5px; font-weight:700; color:var(--text-2); padding-left:1px;}
+.tr-select,.tr-input,.tr-textarea{
+  width:100%; background:var(--surface-2); border:1px solid var(--border-2); border-radius:10px;
+  color:var(--text); font-family:inherit; font-size:13.5px; font-weight:500;
+  padding:10px 12px; outline:none; transition:border-color .16s, box-shadow .16s, background .16s;
+}
+.tr-select{appearance:none; -webkit-appearance:none; padding-right:34px; cursor:pointer;}
+.tr-textarea{min-height:104px; resize:vertical; line-height:1.65;}
+.tr-select:hover,.tr-input:hover,.tr-textarea:hover{border-color:#bcc8db;}
+.tr-select:focus,.tr-input:focus,.tr-textarea:focus{background:#fff; border-color:var(--cobalt); box-shadow:0 0 0 3px rgba(37,99,235,.13);}
+.tr-input::placeholder,.tr-textarea::placeholder{color:#a9b4c6; font-weight:400;}
+.tr-grid-h4{display:grid; grid-template-columns:1.15fr 1fr 1fr 1.7fr; gap:14px;}
+.sel-wrap{position:relative;}
+.sel-wrap::after{
+  content:''; position:absolute; right:14px; top:50%; width:7px; height:7px;
+  border-right:1.7px solid var(--text-3); border-bottom:1.7px solid var(--text-3);
+  transform:translateY(-70%) rotate(45deg); pointer-events:none;
 }
 
-/* ════ MAIN ════ */
-.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-.topbar {
-  height: 54px; flex-shrink: 0;
-  background: var(--surface); border-bottom: 1.5px solid var(--border);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  display: flex; align-items: center; padding: 0 26px; gap: 14px;
-  position: relative; z-index: 10;
+.tr-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg);
+  padding:15px 18px; margin-bottom:12px; box-shadow:var(--sh-xs);
+  transition:box-shadow .16s, border-color .16s;
 }
-.topbar-title { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); flex: 1; }
-.topbar-clock { font-size: 13px; color: var(--text2); }
-.btn-save-file {
-  display: flex; align-items: center; gap: 6px;
-  padding: 7px 15px; border-radius: 7px;
-  background: var(--blue); color: #fff;
-  border: none; font-family: inherit; font-size: 12px; font-weight: 700;
-  cursor: pointer; transition: background 0.15s;
+.tr-card:hover{border-color:var(--border-2); box-shadow:var(--sh-sm);}
+.tr-card-hd{
+  display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+  margin-bottom:12px; padding-bottom:12px; border-bottom:1px dashed var(--border);
 }
-.btn-save-file:hover { background: var(--blue-lt); }
+.tr-badge{
+  display:inline-flex; align-items:center; gap:5px; padding:4px 9px; border-radius:7px;
+  font-size:11.5px; font-weight:800; letter-spacing:-.1px; white-space:nowrap;
+}
+.tr-badge .ic{width:13px; height:13px;}
+.badge-eq{background:var(--eq-50); color:#c2410c; border:1px solid #ffe1c9;}
+.badge-sol{background:var(--sol-50); color:#1d4ed8; border:1px solid #d6e2ff;}
+.badge-proc{background:var(--proc-50); color:#047857; border:1px solid #c9eddd;}
+.tr-date{font-size:12px; font-weight:800; color:var(--text-2); font-variant-numeric:tabular-nums; letter-spacing:-.1px;}
+.tr-product{font-size:13.5px; font-weight:800; color:var(--text); letter-spacing:-.3px;}
+.tr-unit{
+  font-size:11px; font-weight:800; color:#475569; background:var(--surface-3);
+  border:1px solid var(--border); padding:3px 8px; border-radius:6px; letter-spacing:.01em;
+}
+.tr-actions{margin-left:auto; display:flex; align-items:center; gap:5px;}
+.tr-cols{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.tr-col{border-radius:10px; background:var(--surface-2); border:1px solid var(--border); padding:12px 14px;}
+.tr-col.col-action{background:#f6fbf9; border-color:#e2f0e9;}
+.tr-col-label{
+  display:flex; align-items:center; gap:6px; margin-bottom:7px;
+  font-size:10px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--text-3);
+}
+.tr-col-label .ic{width:13px; height:13px;}
+.tr-text{font-size:13px; font-weight:450; line-height:1.7; color:var(--text); white-space:pre-wrap; word-break:break-word;}
+.ei{font-size:34px; margin-bottom:8px;}
 
-.pages { flex: 1; overflow-y: auto; padding: 24px 28px; }
-.page { display: none; }
-.page.active { display: block; animation: fadeUp 0.25s ease; }
-@keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+/* ═══════════ MODALS ═══════════ */
+.modal-bg,.edit-modal-bg{
+  position:fixed; inset:0; z-index:9000; display:flex; align-items:center; justify-content:center;
+  padding:24px; background:rgba(8,15,30,.46);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); animation:fadeIn .16s ease;
+}
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+.modal-box{
+  width:352px; max-width:100%; background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-xl); padding:26px 26px 22px; box-shadow:var(--sh-lg);
+  animation:pop .18s cubic-bezier(.34,1.4,.5,1);
+}
+@keyframes pop{from{opacity:0; transform:translateY(10px) scale(.985);} to{opacity:1; transform:none;}}
+.modal-icon{
+  width:44px; height:44px; border-radius:13px; display:flex; align-items:center; justify-content:center;
+  background:var(--rose-50); color:var(--rose); margin-bottom:14px;
+}
+.modal-icon .ic{width:21px; height:21px;}
+.modal-icon.blue{background:var(--cobalt-50); color:var(--cobalt);}
+.modal-title{font-size:16px; font-weight:800; letter-spacing:-.4px; color:var(--text); margin-bottom:6px;}
+.modal-desc{font-size:13px; font-weight:500; color:var(--text-2); line-height:1.6; margin-bottom:20px;}
+.modal-btns{display:flex; gap:8px;}
+.modal-btns button{
+  flex:1; height:42px; border-radius:10px; font-family:inherit; font-size:13px; font-weight:800;
+  cursor:pointer; border:1px solid transparent; transition:background .14s, border-color .14s, color .14s;
+}
+.m-cancel{background:var(--surface-2); color:var(--text-2); border-color:var(--border-2);}
+.m-cancel:hover{background:var(--surface-3);}
+.m-confirm{background:var(--rose); color:#fff; border-color:var(--rose-700); box-shadow:var(--sh-xs);}
+.m-confirm:hover{background:var(--rose-700);}
+.m-confirm.blue{background:var(--cobalt); border-color:var(--cobalt-700); box-shadow:var(--sh-xs);}
+.m-confirm.blue:hover{background:var(--cobalt-700);}
 
-.page-hd { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1.5px solid var(--border); display: block !important; }
-.page-hd h1 { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; font-size: 24px; font-weight: 700; color: var(--text); white-space: nowrap; letter-spacing: 0.3px; }
-.page-hd p { font-size: 13px; color: var(--text3); margin-top: 3px; }
+.edit-modal-box{
+  width:900px; max-width:100%; max-height:calc(100vh - 48px); overflow-y:auto;
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl);
+  box-shadow:var(--sh-lg); animation:pop .18s cubic-bezier(.34,1.4,.5,1);
+}
+.edit-modal-box.narrow{width:600px;}
+.edit-modal-box.mid{width:720px;}
+.edit-modal-hd{
+  display:flex; align-items:center; gap:10px; padding:18px 24px;
+  border-bottom:1px solid var(--border); position:sticky; top:0; z-index:2;
+  background:var(--surface); border-radius:var(--r-xl) var(--r-xl) 0 0;
+}
+.edit-modal-hd .ic{width:17px; height:17px; color:var(--cobalt);}
+.edit-modal-title{font-size:15px; font-weight:800; letter-spacing:-.4px; color:var(--text);}
+.edit-modal-body{padding:20px 24px 4px;}
+.edit-modal-btns{display:flex; gap:10px; padding:16px 24px 20px; border-top:1px solid var(--border); margin-top:16px;}
+.edit-modal-btns button{
+  flex:1; height:44px; border-radius:11px; font-family:inherit; font-size:13.5px; font-weight:800;
+  cursor:pointer; border:1px solid transparent; transition:background .14s, border-color .14s, color .14s;
+}
+.edit-m-cancel{background:var(--surface-2); color:var(--text-2); border-color:var(--border-2);}
+.edit-m-cancel:hover{background:var(--surface-3);}
+.edit-m-save{background:var(--cobalt); color:#fff; border-color:var(--cobalt-700); box-shadow:var(--sh-xs);}
+.edit-m-save:hover{background:var(--cobalt-700); border-color:#1e40af;}
+.edit-field{display:flex; flex-direction:column; gap:6px; margin-bottom:14px;}
+.edit-field > label{font-size:11px; font-weight:800; letter-spacing:.01em; color:var(--text-2); padding-left:1px;}
+.edit-input,.edit-select,.edit-textarea{
+  width:100%; padding:10px 12px; background:var(--surface-2); border:1px solid var(--border-2);
+  border-radius:10px; color:var(--text); font-family:inherit; font-size:13.5px; font-weight:500;
+  transition:border-color .16s, box-shadow .16s, background .16s;
+}
+.edit-input{height:42px;}
+.edit-select{height:42px; appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:34px;}
+.edit-textarea{min-height:84px; resize:vertical; line-height:1.65;}
+.edit-input:focus,.edit-select:focus,.edit-textarea:focus{outline:none; background:#fff; border-color:var(--cobalt); box-shadow:0 0 0 3px rgba(37,99,235,.13);}
+.radio-row{display:flex; align-items:center; gap:18px;}
+.radio-row label{
+  display:inline-flex; align-items:center; gap:6px; margin:0; font-size:13px; font-weight:600;
+  color:var(--text); cursor:pointer; letter-spacing:-.1px;
+}
+.radio-row input[type="radio"]{width:16px; height:16px; accent-color:var(--cobalt); cursor:pointer;}
 
-.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
-.stat-card {
-  background: var(--surface); border: 1.5px solid var(--border);
-  border-top: 3px solid var(--blue); border-radius: 10px; padding: 18px 20px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.05); display: none;
+/* ═══════════ TOAST ═══════════ */
+#toast-wrap{
+  position:fixed; top:18px; right:22px; z-index:99999;
+  display:flex; flex-direction:column; gap:8px; pointer-events:none;
 }
-.stat-card:nth-child(2) { border-top-color: var(--red); }
-.stat-card:nth-child(3) { border-top-color: var(--green); }
-.stat-card:nth-child(4) { border-top-color: #7060a8; }
-.stat-icon { font-size: 17px; opacity: 0.55; margin-bottom: 10px; }
-.stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--text); line-height: 1; margin-bottom: 4px; }
-.stat-label { font-size: 12px; color: var(--text2); font-weight: 500; }
+.toast{
+  display:flex; align-items:center; gap:9px; min-width:236px; max-width:360px;
+  padding:12px 16px; border-radius:11px; border:1px solid;
+  font-size:12.5px; font-weight:700; letter-spacing:-.2px; pointer-events:all;
+  box-shadow:0 18px 40px -22px rgba(15,23,42,.6);
+  animation:toastIn .22s cubic-bezier(.34,1.3,.5,1);
+}
+@keyframes toastIn{from{opacity:0; transform:translateX(14px);} to{opacity:1; transform:none;}}
+.toast.ok{background:#f0fbf6; border-color:#c2e8d6; color:#0b7a56;}
+.toast.err{background:#fff2f4; border-color:#f8c8d2; color:#be123c;}
+.toast.warn{background:#fffaeb; border-color:#fde3a7; color:#92400e;}
 
-.form-panel {
-  background: var(--surface); border: 1.5px solid var(--border);
-  border-radius: 10px; padding: 18px 20px; margin-bottom: 16px;
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+/* ═══════════ RESPONSIVE ═══════════ */
+@media (max-width:1320px){
+  :root{--sidebar-w:246px;}
+  .pages{padding:24px 24px 40px;}
+  .topbar{padding:0 24px;}
 }
-.form-group { display: flex; flex-direction: column; gap: 5px; }
-.form-group label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); }
-.f-input, .f-select {
-  padding: 9px 12px; background: var(--bg); border: 1.5px solid var(--border2);
-  border-radius: 7px; color: var(--text); font-family: inherit; font-size: 13px;
-  transition: border 0.18s, box-shadow 0.18s;
+/* 태블릿 / 좁은 창: 아이콘 레일 */
+@media (min-width:901px) and (max-width:1120px){
+  :root{--sidebar-w:84px;}
+  .sb-brand{justify-content:center; padding:20px 0;}
+  .sb-brand-text{display:none;}
+  .sb-nav{padding:16px 11px;}
+  .sb-label{display:none;}
+  .nav-btn{justify-content:center; padding:8px; gap:0;}
+  .nav-txt{display:none;}
+  .nav-badge{display:none;}
+  .stat-grid{grid-template-columns:repeat(2,1fr);}
+  .form-group{flex:1 1 45%;}
+  .form-group.wide{flex:1 1 100%;}
+  .tr-grid-h4{grid-template-columns:1fr 1fr;}
+  .tr-cols{grid-template-columns:1fr;}
 }
-.f-input:focus, .f-select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-dim); }
-.btn-add {
-  padding: 9px 18px; background: var(--blue); color: #fff;
-  border: none; border-radius: 7px; font-family: inherit; font-size: 13px; font-weight: 400;
-  cursor: pointer; transition: background 0.18s; white-space: nowrap;
+/* 모바일: 오프캔버스 사이드바 */
+@media (max-width:900px){
+  .sidebar{
+    position:fixed; inset:0 auto 0 0; width:274px; flex:0 0 274px; z-index:70;
+    transform:translateX(-104%); transition:transform .24s cubic-bezier(.4,0,.2,1);
+    box-shadow:36px 0 90px -40px rgba(0,0,0,.8);
+  }
+  body.sb-open .sidebar{transform:none;}
+  .sb-backdrop{
+    display:block; position:fixed; inset:0; z-index:65; background:rgba(8,15,30,.48);
+    -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+    opacity:0; pointer-events:none; transition:opacity .2s;
+  }
+  body.sb-open .sb-backdrop{opacity:1; pointer-events:auto;}
+  .topbar-menu{display:flex;}
+  .topbar{height:58px; padding:0 15px; gap:11px;}
+  .topbar-title{font-size:15.5px;}
+  .pages{padding:18px 14px 34px;}
+  .page-hd h1{font-size:18.5px;}
+  .stat-grid{grid-template-columns:repeat(2,1fr); gap:10px;}
+  .stat-card{padding:13px 14px; gap:11px;}
+  .stat-icon{width:36px; height:36px; border-radius:11px;}
+  .stat-num{font-size:20px;}
+  .form-panel{gap:12px; padding:16px;}
+  .form-group{flex:1 1 45%;}
+  .form-group.wide{flex:1 1 100%;}
+  .tr-cols{grid-template-columns:1fr;}
+  .tr-grid-h4{grid-template-columns:1fr 1fr;}
+  .cal-wrap{padding:14px 12px 14px;}
+  .cal-grid{gap:5px; grid-auto-rows:minmax(80px,auto);}
+  .cal-week-row{gap:5px;}
+  .cal-cell{min-height:80px; padding:5px 5px 6px; border-radius:8px;}
+  .cal-ev{font-size:9.5px; padding:1px 4px; border-left-width:2px;}
+  .cal-legend{display:none;}
+  .edit-modal-box{max-height:calc(100vh - 24px);}
+  .modal-bg,.edit-modal-bg{padding:12px;}
 }
-.btn-add:hover { background: var(--blue-lt); }
+@media (max-width:760px){
+  /* 좁은 화면: 일정 텍스트 대신 색 점으로 표시(가독성) */
+  .cal-ev{
+    display:inline-block; width:8px; height:8px; min-width:8px; padding:0; margin:3px 3px 0 0;
+    border:0; border-radius:50%; font-size:0; line-height:0; background:currentColor; vertical-align:top;
+  }
+  .cal-cell{min-height:76px;}
+  .tbl-scroll table{min-width:620px;}
+  .today-banner{flex-direction:column; align-items:stretch; gap:10px;}
+  #today-schedule-list{flex-direction:column; align-items:stretch; width:100%;}
+  .today-chip{white-space:normal; width:100%; font-size:11px;}
+}
+@media (max-width:640px){
+  .form-group,.form-group.wide{flex:1 1 100%;}
+  .form-group.btn-cell{align-self:stretch;}
+  .form-group.btn-cell > .btn-primary{width:100%;}
+  .topbar-chip{display:none;}
+  .tr-stat-pill{padding:8px 12px; gap:7px; font-size:11.5px;}
+  .tr-cnt{font-size:14px;}
+  .today-banner{padding:14px 15px; gap:8px 12px; border-radius:14px;}
+  .today-banner-hd{font-size:12px;}
+  .cal-week-lbl{font-size:10px;}
+  .cell-num{font-size:11px;}
+  .cell-num.today-num{min-width:20px; height:20px; padding:0 5px;}
+  .tr-grid-h4{grid-template-columns:1fr;}
+  th,td{padding:11px 13px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+}
 
-.btn-pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 9px 20px; background: var(--blue); color: #fff;
-  border: none; border-radius: 9px; font-family: inherit;
-  font-size: 13px; font-weight: 600; cursor: pointer;
-  transition: background 0.18s, transform 0.08s; white-space: nowrap;
-}
-.btn-pill:hover { background: var(--blue-lt); }
-.btn-pill:active { transform: scale(0.96); }
-.btn-pill .btn-pill-icon { font-size: 14px; font-weight: 700; line-height: 1; }
-
-.tbl-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-.tbl-search { padding: 8px 13px; flex: 1; background: var(--surface); border: 1.5px solid var(--border2); border-radius: 7px; color: var(--text); font-size: 13px; }
-.tbl-search:focus { outline: none; border-color: var(--blue); }
-.tbl-count { margin-left: auto; font-size: 12px; color: var(--text3); }
-.tbl-wrap { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
-table { width: 100%; border-collapse: collapse; }
-thead { background: var(--bg2); }
-th { padding: 11px 16px; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text2); border-bottom: 1.5px solid var(--border); }
-td { padding: 11px 16px; font-size: 13px; color: var(--text); border-bottom: 1.5px solid var(--border); vertical-align: middle; }
-tbody tr:last-child td { border-bottom: none; }
-tbody tr:hover td { background: var(--bg2); }
-.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
-.ba { background: rgba(58,101,172,0.09); color: #3a65ac; border: 1.5px solid rgba(58,101,172,0.18); }
-.bc { background: rgba(176,60,60,0.09); color: #b03c3c; border: 1.5px solid rgba(176,60,60,0.18); }
-.bs { background: rgba(78,138,112,0.09); color: #3d7d62; border: 1.5px solid rgba(78,138,112,0.18); }
-.btn-del { padding: 4px 11px; background: rgba(176,60,60,0.07); border: 1.5px solid rgba(176,60,60,0.18); color: var(--red); border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
-.btn-del:hover { background: rgba(176,60,60,0.16); }
-.btn-edit { padding: 4px 11px; background: rgba(58,101,172,0.07); border: 1.5px solid rgba(58,101,172,0.18); color: var(--blue); border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer; transition: background 0.15s; margin-right: 4px; }
-.btn-edit:hover { background: rgba(58,101,172,0.18); }
-
-.edit-modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.25); z-index: 9100; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(2px); }
-.edit-modal-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 28px 30px; width: 900px; max-width: 95vw; box-shadow: 0 12px 40px rgba(0,0,0,0.16); }
-.edit-modal-title { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 18px; }
-.edit-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 13px; }
-.edit-field label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); }
-.edit-input, .edit-select, .edit-textarea { padding: 9px 12px; background: var(--bg); border: 1.5px solid var(--border2); border-radius: 7px; color: var(--text); font-family: inherit; font-size: 13px; transition: border 0.18s; width: 100%; }
-.edit-textarea { min-height: 80px; resize: vertical; }
-.edit-input:focus, .edit-select:focus, .edit-textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-dim); }
-.edit-modal-btns { display: flex; gap: 10px; margin-top: 20px; }
-.edit-modal-btns button { flex: 1; padding: 10px 22px; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1.5px solid; transition: background 0.15s; }
-.edit-m-cancel { background: var(--bg2); color: var(--text2); border-color: var(--border2); }
-.edit-m-cancel:hover { background: var(--bg3); }
-.edit-m-save { background: var(--blue); color: #fff; border-color: var(--blue); }
-.edit-m-save:hover { background: var(--blue-lt); }
-
-.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.22); z-index: 9000; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(2px); }
-.modal-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 30px; width: 330px; box-shadow: 0 10px 36px rgba(0,0,0,0.14); }
-.modal-icon { font-size: 26px; margin-bottom: 10px; }
-.modal-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
-.modal-desc { font-size: 13px; color: var(--text2); margin-bottom: 22px; }
-.modal-btns { display: flex; gap: 8px; }
-.modal-btns button { flex: 1; padding: 10px; border-radius: 7px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1.5px solid; transition: background 0.15s; }
-.m-cancel { background: var(--bg2); color: var(--text2); border-color: var(--border2); }
-.m-cancel:hover { background: var(--bg3); }
-.m-confirm { background: var(--red); color: #fff; border-color: var(--red); }
-.m-confirm:hover { background: #963030; }
-
-#toast-wrap {
-  position: fixed; top: 20px; right: 22px; z-index: 99999;
-  display: flex; flex-direction: column; gap: 8px; pointer-events: none;
-}
-.toast { padding: 11px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 9px; min-width: 220px; pointer-events: all; border: 1.5px solid; box-shadow: 0 3px 16px rgba(0,0,0,0.12); }
-.toast.ok { background: #f0faf5; border-color: #b6dfc8; color: #2a7048; }
-.toast.err { background: #fdf2f2; border-color: #e4c0c0; color: #903030; }
-.toast.warn { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
-
-/* CALENDAR */
-.cal-wrap { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); margin-bottom: 20px; }
-.cal-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1.5px solid var(--border); }
-.cal-nav { display: flex; gap: 6px; }
-.cal-nav-btn { width: 36px; height: 36px; border-radius: 7px; background: var(--bg2); border: 1.5px solid var(--border); color: var(--text2); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
-.cal-nav-btn:hover { background: var(--blue-dim); border-color: var(--blue); color: var(--blue); }
-.cal-title { font-size: 20px; font-weight: 700; color: var(--text); }
-.btn-today { padding: 6px 13px; font-size: 12px; font-weight: 600; background: var(--bg2); border: 1.5px solid var(--border2); color: var(--text2); border-radius: 6px; cursor: pointer; transition: background 0.15s; }
-.btn-today:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
-.cal-week-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 5px; }
-.cal-week-lbl { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 0.07em; color: var(--text3); padding: 5px 0; }
-.cal-week-lbl.sun { color: #b03c3c; }
-.cal-week-lbl.sat { color: #3a65ac; }
-.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: minmax(84px, auto); gap: 5px; }
-.cal-cell { background: var(--bg2); border: 1.5px solid var(--border); border-radius: 7px; padding: 7px 9px; overflow: hidden; cursor: default; transition: border-color 0.12s, background 0.12s; }
-.cal-cell:hover { border-color: var(--border2); background: #fff; }
-.cal-cell.today { border: 1.5px solid #ec4899; background: rgba(236, 72, 153, 0.05); }
-.cal-cell.other { opacity: 0.28; pointer-events: none; }
-.cell-num { font-size: 12px; font-weight: 700; color: var(--text2); display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-.cell-num.sun { color: #b03c3c; }
-.cell-num.sat { color: #3a65ac; }
-.cell-num.today-num { color: var(--blue); }
-.today-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
-.cal-ev { padding: 2px 6px; border-radius: 0; font-size: 11px; font-weight: 400; margin-top: 3px; white-space: normal; overflow: visible; line-height: 1.4; cursor: pointer; transition: all 0.2s; word-break: break-word; border-left: 4px solid; background: transparent; color: #000; }
-.cal-ev:hover { transform: scale(1.02); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-.ca { background: rgba(58,101,172,0.12); color: #2e5090; }
-.cc { background: rgba(176,60,60,0.12); color: #903030; }
-.cs { background: rgba(78,138,112,0.12); color: #2e6b50; }
-.ct { background: rgba(221,107,32,0.12); color: #c05a10; }
-
-/* TROUBLE */
-.tr-stat-bar { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
-.tr-stat-pill {
-  display: flex; align-items: center; gap: 7px;
-  background: var(--surface); border: 1.5px solid var(--border);
-  border-radius: 20px; padding: 7px 16px; font-size: 13px;
-  color: var(--text2); box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-}
-.tr-stat-dot { width: 8px; height: 8px; border-radius: 50%; }
-.tr-cnt { font-weight: 700; font-family: 'JetBrains Mono'; font-size: 14px; color: var(--text); }
-.tr-form-panel {
-  background: var(--surface); border: 1.5px solid var(--border);
-  border-radius: 16px; overflow: hidden;
-  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-  display: flex;
-  flex-direction: column;
-}
-.form-section { padding: 22px 26px; border-bottom: 1.5px solid var(--border); }
-.form-section:last-child { border-bottom: none; }
-.section-label {
-  font-size: 11px; font-weight: 700; letter-spacing: 1px;
-  text-transform: uppercase; color: var(--tr-sol); margin-bottom: 16px;
-}
-.tr-grid-h4 { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.8fr; gap: 14px; }
-.tr-field label { display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px; }
-.sel-wrap { position: relative; }
-.sel-wrap::after {
-  content: '▾'; position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
-  font-size: 13px; color: var(--text2); pointer-events: none;
-}
-.tr-select {
-  width: 100%; appearance: none;
-  background: var(--bg2); border: 1.5px solid var(--border2);
-  border-radius: 8px; color: var(--text); font-family: inherit; font-size: 14px;
-  padding: 10px 30px 10px 12px; outline: none; cursor: pointer;
-  transition: border-color 0.2s;
-}
-.tr-select:focus { border-color: var(--tr-sol); box-shadow: 0 0 0 3px rgba(49,130,206,0.1); }
-.tr-input, .tr-textarea {
-  width: 100%; background: var(--bg2); border: 1.5px solid var(--border2);
-  border-radius: 8px; color: var(--text); font-family: inherit; font-size: 14px;
-  padding: 10px 12px; outline: none; transition: border-color 0.2s;
-}
-.tr-textarea { min-height: 110px; resize: vertical; }
-.tr-input:focus, .tr-textarea:focus { border-color: var(--tr-sol); box-shadow: 0 0 0 3px rgba(49,130,206,0.1); }
-.tr-record-card {
-  background: var(--surface); border: 1.5px solid var(--border);
-  border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-}
-.tr-record-top {
-  display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
-  padding-bottom: 12px; border-bottom: 1.5px solid var(--border);
-}
-.tr-badge {
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 400;
-  white-space: nowrap;
-}
-.badge-eq { background: rgba(221,107,32,0.12); color: #c05a10; }
-.badge-sol { background: rgba(49,130,206,0.12); color: #2e5090; }
-.badge-proc { background: rgba(56,161,105,0.12); color: #2a7048; }
-.tr-record-date { font-size: 12px; color: var(--text2); font-weight: 600; }
-.tr-record-product { font-size: 13px; color: var(--text); font-weight: 600; }
-.tr-record-unit { font-size: 12px; color: var(--text3); }
-.tr-record-cols {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px;
-}
-.tr-record-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text2); margin-bottom: 6px; }
-.tr-record-text { font-size: 13px; color: var(--text); line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
-.tr-record-footer {
-  display: flex; gap: 8px; justify-content: flex-end; padding-top: 12px;
-  border-top: 1.5px solid var(--border);
-}
-.tr-action-btn {
-  padding: 6px 12px; border-radius: 6px; border: none;
-  font-family: inherit; font-size: 12px; font-weight: 400;
-  cursor: pointer; transition: all 0.15s;
-}
-.edit-btn { background: rgba(58,101,172,0.1); color: var(--blue); }
-.edit-btn:hover { background: rgba(58,101,172,0.2); }
-.del-btn { background: rgba(176,60,60,0.1); color: var(--red); }
-.del-btn:hover { background: rgba(176,60,60,0.2); }
-.tr-empty-state { padding: 48px; text-align: center; color: var(--text3); }
-.ei { font-size: 40px; margin-bottom: 10px; }
-
-.tbl-empty { padding: 48px; text-align: center; color: var(--text3); font-size: 13px; }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-</head><body>
+</head>
+<body>
 
-<!-- SIDEBAR -->
-<div class="sidebar">
-  <div class="sb-top">
-    <div class="sb-logo" onclick="handleLogoClick()" style="cursor: pointer;">
-      <div style="display: flex; align-items: center; gap: 12px;">
-      <img src="data:image/png;base64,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" style="width: 40px; height: 40px; border-radius: 10px;">
-      <div class="sb-logo-text">
-        <div class="sb-logo-title">코팅반 통합관리 시스템</div>
-        <div class="sb-logo-subtitle">Coating Management System</div>
-      </div>
+<!-- ══════════ SVG ICON SPRITE ══════════ -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+  <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1.4"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M8.5 11h7M8.5 15h7"/></symbol>
+  <symbol id="i-graduation" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 3-4 3 3 4-6"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M13 6v2M13 11v2M13 16v2"/></symbol>
+  <symbol id="i-user-x" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 4 4M21 8l-4 4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.7 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.7a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.3 9v.06A1.7 1.7 0 0 0 20.86 10H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6.2L4.6 18.4A2 2 0 0 0 6.3 21.4h11.4a2 2 0 0 0 1.7-3L14 9.2V3"/><path d="M7.2 15h9.6"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.5 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.5A2 2 0 0 0 17 4H7a2 2 0 0 0-1.5 1.5Z"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 4h11l5 5v11H4Z"/><path d="M15 4v5h5"/><path d="M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1.4"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8Z"/></symbol>
+</svg>
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<aside class="sidebar" id="appSidebar">
+  <div class="sb-brand">
+    <div class="sb-logo" onclick="handleLogoClick()" title="코팅반 통합관리 시스템"><img src="data:image/png;base64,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" style="width: 40px; height: 40px; border-radius: 10px;"></div>
+    <div class="sb-brand-text">
+      <div class="sb-brand-title">코팅반 통합관리</div>
+      <div class="sb-brand-sub">COATING MANAGEMENT</div>
     </div>
-    </div>
-    <div style="border-top: 1.5px solid var(--sb-line); margin: 12px 0 8px;"></div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="sb-label">MENU</div>
     <button class="nav-btn" onclick="switchPage('attendance')">
-      <span class="nav-icon" style="background: rgba(255,90,140,0.18);">👬</span>
-      <span>개인 근태 등록</span>
+      <span class="nav-icon"><svg class="ic"><use href="#i-users"></use></svg></span>
+      <span class="nav-txt">개인 근태 등록</span>
       <span class="nav-badge" id="badge-att">0</span>
     </button>
     <button class="nav-btn" onclick="switchPage('schedule')">
-      <span class="nav-icon" style="background: rgba(80,140,255,0.18);">📅</span>
-      <span>일정 등록</span>
+      <span class="nav-icon"><svg class="ic"><use href="#i-calendar"></use></svg></span>
+      <span class="nav-txt">일정 등록</span>
       <span class="nav-badge" id="badge-sch">0</span>
     </button>
     <button class="nav-btn" onclick="switchPage('calendar')">
-      <span class="nav-icon" style="background: rgba(40,190,190,0.18);">📆</span>
-      <span>근태/일정 현황 달력</span>
+      <span class="nav-icon"><svg class="ic"><use href="#i-calendar-check"></use></svg></span>
+      <span class="nav-txt">근태/일정 현황 달력</span>
     </button>
     <button class="nav-btn active" onclick="switchPage('trouble')">
-      <span class="nav-icon" style="background: rgba(255,170,40,0.18);">⚠️</span>
-      <span style="font-size: 11.5px; white-space: nowrap;">TROUBLE 내역취합</span>
+      <span class="nav-icon"><svg class="ic"><use href="#i-alert-triangle"></use></svg></span>
+      <span class="nav-txt">TROUBLE 내역취합</span>
       <span class="nav-badge" id="badge-tr">0</span>
     </button>
     <button class="nav-btn" id="notice-nav-btn" onclick="switchPage('notice')" style="display:none;">
-      <span class="nav-icon" style="background: rgba(170,110,255,0.18);">📢</span>
-      <span>중요전달 사항</span>
+      <span class="nav-icon"><svg class="ic"><use href="#i-megaphone"></use></svg></span>
+      <span class="nav-txt">중요전달 사항</span>
       <span class="nav-badge" id="badge-notice">0</span>
     </button>
-  </div>
-  
-</div>
+  </nav>
 
-<!-- MAIN -->
+</aside>
+<div class="sb-backdrop" id="sbBackdrop" onclick="toggleSidebar()"></div>
+
+<!-- ══════════ MAIN ══════════ -->
 <div class="main">
-  <div class="topbar">
-    <div class="topbar-title" id="pageTitle">⚠️ TROUBLE 내역</div>
-  </div>
+  <header class="topbar">
+    <button class="topbar-menu" onclick="toggleSidebar()" aria-label="메뉴 열기">
+      <svg class="ic"><use href="#i-menu"></use></svg>
+    </button>
+    <div class="topbar-head">
+      <div class="topbar-title" id="pageTitle">TROUBLE 내역취합</div>
+      <div class="topbar-crumb" id="pageCrumb">설비·조액·공정 트러블과 조치 사항을 기록합니다</div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-chip" id="topbarDate">—</div>
+      <div class="topbar-clock" id="topbarClock">--:--</div>
+    </div>
+  </header>
 
   <div class="pages">
-    <!-- ATTENDANCE PAGE -->
-    <div class="page" id="attendance">
-      <div class="page-hd">
-             <p>팀원의 근무 현황을 기록하고 관리합니다</p>
-      </div>
+
+    <!-- ═══ 개인 근태 등록 ═══ -->
+    <section class="page" id="attendance">
 
       <div class="stat-grid">
-        <div class="stat-card" style="display: none;">
-          <div class="stat-icon">📊</div>
-          <div class="stat-num" id="att-total">0</div>
-          <div class="stat-label">전체 기록</div>
+        <div class="stat-card" data-tone="blue">
+          <div class="stat-icon"><svg class="ic"><use href="#i-clipboard-list"></use></svg></div>
+          <div class="stat-body">
+            <div class="stat-num" id="att-total">0</div>
+            <div class="stat-label">전체 기록</div>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-icon">🎫</div>
-          <div class="stat-num" id="att-vacation">0</div>
-          <div class="stat-label">연차</div>
+        <div class="stat-card" data-tone="rose">
+          <div class="stat-icon"><svg class="ic"><use href="#i-ticket"></use></svg></div>
+          <div class="stat-body">
+            <div class="stat-num" id="att-vacation">0</div>
+            <div class="stat-label">연차</div>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-icon">⏰</div>
-          <div class="stat-num" id="att-halfday">0</div>
-          <div class="stat-label">반차</div>
+        <div class="stat-card" data-tone="amber">
+          <div class="stat-icon"><svg class="ic"><use href="#i-clock"></use></svg></div>
+          <div class="stat-body">
+            <div class="stat-num" id="att-halfday">0</div>
+            <div class="stat-label">반차</div>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-icon">❌</div>
-          <div class="stat-num" id="att-cardmiss">0</div>
-          <div class="stat-label">카드미기찰</div>
+        <div class="stat-card" data-tone="slate">
+          <div class="stat-icon"><svg class="ic"><use href="#i-user-x"></use></svg></div>
+          <div class="stat-body">
+            <div class="stat-num" id="att-cardmiss">0</div>
+            <div class="stat-label">카드미기찰</div>
+          </div>
         </div>
       </div>
 
       <div class="form-panel">
-        <div class="form-group" style="flex: 1; min-width: 120px;">
+        <div class="form-group" style="flex:1;min-width:120px;">
           <label>이름</label>
           <input type="text" class="f-input" id="att-name" placeholder="이름 입력">
         </div>
-        <div class="form-group" style="flex: 1; min-width: 120px;">
+        <div class="form-group" style="min-width:140px;">
           <label>시작날짜</label>
           <input type="date" class="f-input" id="att-start-date">
         </div>
-        <div class="form-group" style="flex: 1; min-width: 120px;" id="att-end-date-group">
+        <div class="form-group" id="att-end-date-group" style="min-width:140px;display:none;">
           <label>종료날짜</label>
           <input type="date" class="f-input" id="att-end-date">
         </div>
-        <div class="form-group" style="flex: 1; min-width: 150px;">
+        <div class="form-group" style="min-width:150px;">
           <label>근태유형</label>
-          <select class="f-select" id="att-type" onchange="toggleAttEndDate()">
-            <option value="">선택</option>
-            <option value="연차">연차</option>
-            <option value="오전반차">오전반차</option>
-            <option value="오후반차">오후반차</option>
-            <option value="시간차">시간차</option>
-            <option value="출근미기찰">출근미기찰</option>
-            <option value="퇴근미기찰">퇴근미기찰</option>
-          </select>
+          <div class="select-wrap">
+            <select class="f-select" id="att-type" onchange="toggleAttEndDate()">
+              <option value="">선택</option>
+              <option value="연차">연차</option>
+              <option value="오전반차">오전반차</option>
+              <option value="오후반차">오후반차</option>
+              <option value="시간차">시간차</option>
+              <option value="출근미기찰">출근미기찰</option>
+              <option value="퇴근미기찰">퇴근미기찰</option>
+            </select>
+          </div>
         </div>
-        <div class="form-group" style="flex: 2; min-width: 200px;">
+        <div class="form-group wide" style="min-width:180px;">
           <label>내용</label>
           <input type="text" class="f-input" id="att-content" placeholder="비고 입력">
         </div>
-        <button class="btn-pill" onclick="addAttendance()"><span class="btn-pill-icon">+</span> 추가</button>
+        <div class="form-group btn-cell">
+          <button class="btn-primary" onclick="addAttendance()">
+            <svg class="ic"><use href="#i-plus"></use></svg> 추가
+          </button>
+        </div>
       </div>
 
       <div class="tbl-bar">
-        <input type="text" class="tbl-search" id="att-search" placeholder="검색..." onkeyup="filterAttendance()">
+        <div class="search-box">
+          <svg class="ic"><use href="#i-search"></use></svg>
+          <input type="text" class="tbl-search" id="att-search" placeholder="이름·유형·날짜·내용 검색" onkeyup="filterAttendance()">
+        </div>
         <span class="tbl-count" id="att-count">0건</span>
       </div>
       <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>이름</th>
-              <th>날짜</th>
-              <th>유형</th>
-              <th>내용</th>
-              <th>작업</th>
-            </tr>
-          </thead>
-          <tbody id="att-list"></tbody>
-        </table>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>이름</th>
+                <th>날짜</th>
+                <th>유형</th>
+                <th>내용</th>
+                <th style="text-align:right;">관리</th>
+              </tr>
+            </thead>
+            <tbody id="att-list"></tbody>
+          </table>
+        </div>
       </div>
-      <div class="tbl-empty" id="att-empty" style="display: none;">기록 없음</div>
-    </div>
+      <div class="tbl-empty" id="att-empty" style="display:none;">기록 없음</div>
+    </section>
 
-    <!-- SCHEDULE PAGE -->
-    <div class="page" id="schedule">
-      <div class="page-hd">
-               <p>주요 일정과 미팅을 둥록합니다</p>
-      </div>
+    <!-- ═══ 일정 등록 ═══ -->
+    <section class="page" id="schedule">
 
       <div class="stat-grid">
-        <div class="stat-card" style="display: none;">
-          <div class="stat-icon">📋</div>
-          <div class="stat-num" id="sch-total">0</div>
-          <div class="stat-label">전체 일정</div>
+        <div class="stat-card" data-tone="blue">
+          <div class="stat-icon"><svg class="ic"><use href="#i-clipboard-list"></use></svg></div>
+          <div class="stat-body">
+            <div class="stat-num" id="sch-total">0</div>
+            <div class="stat-label">전체 일정</div>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-icon">🎓</div>
-          <div class="stat-num" id="sch-edu">0</div>
-          <div class="stat-label">교육</div>
+        <div class="stat-card" data-tone="rose">
+          <div class="stat-icon"><svg class="ic"><use href="#i-graduation"></use></svg></div>
+          <div class="stat-body">
+            <div class="stat-num" id="sch-edu">0</div>
+            <div class="stat-label">교육</div>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-icon">💬</div>
-          <div class="stat-num" id="sch-interview">0</div>
-          <div class="stat-label">면담</div>
+        <div class="stat-card" data-tone="amber">
+          <div class="stat-icon"><svg class="ic"><use href="#i-message"></use></svg></div>
+          <div class="stat-body">
+            <div class="stat-num" id="sch-interview">0</div>
+            <div class="stat-label">면담</div>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-icon">📆</div>
-          <div class="stat-num" id="sch-schedule">0</div>
-          <div class="stat-label">일정</div>
+        <div class="stat-card" data-tone="slate">
+          <div class="stat-icon"><svg class="ic"><use href="#i-calendar"></use></svg></div>
+          <div class="stat-body">
+            <div class="stat-num" id="sch-schedule">0</div>
+            <div class="stat-label">일정</div>
+          </div>
         </div>
       </div>
 
       <div class="form-panel">
-        <div class="form-group" style="flex: 1; min-width: 120px;">
+        <div class="form-group" style="flex:1;min-width:120px;">
           <label>이름</label>
           <input type="text" class="f-input" id="sch-name" placeholder="대상자">
         </div>
-        <div class="form-group" style="flex: 1; min-width: 120px;">
+        <div class="form-group" style="min-width:140px;">
           <label>날짜</label>
           <input type="date" class="f-input" id="sch-date">
         </div>
-        <div class="form-group" style="flex: 1; min-width: 120px;">
+        <div class="form-group" style="min-width:140px;">
           <label>카테고리</label>
-          <select class="f-select" id="sch-category">
-            <option value="">선택</option>
-            <option value="교육">교육</option>
-            <option value="면담">면담</option>
-            <option value="일정">일정</option>
-            <option value="기타">기타</option>
-          </select>
+          <div class="select-wrap">
+            <select class="f-select" id="sch-category">
+              <option value="">선택</option>
+              <option value="교육">교육</option>
+              <option value="면담">면담</option>
+              <option value="일정">일정</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
         </div>
-        <div class="form-group" style="flex: 2; min-width: 200px;">
+        <div class="form-group wide" style="min-width:180px;">
           <label>내용</label>
           <input type="text" class="f-input" id="sch-content" placeholder="일정 내용 입력">
         </div>
-        <button class="btn-pill" onclick="addSchedule()"><span class="btn-pill-icon">+</span> 추가</button>
+        <div class="form-group btn-cell">
+          <button class="btn-primary" onclick="addSchedule()">
+            <svg class="ic"><use href="#i-plus"></use></svg> 추가
+          </button>
+        </div>
       </div>
 
       <div class="tbl-bar">
-        <input type="text" class="tbl-search" id="sch-search" placeholder="검색..." onkeyup="filterSchedule()">
+        <div class="search-box">
+          <svg class="ic"><use href="#i-search"></use></svg>
+          <input type="text" class="tbl-search" id="sch-search" placeholder="이름·카테고리·날짜·내용 검색" onkeyup="filterSchedule()">
+        </div>
         <span class="tbl-count" id="sch-count">0건</span>
       </div>
       <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>이름</th>
-              <th>날짜</th>
-              <th>카테고리</th>
-              <th>내용</th>
-              <th>작업</th>
-            </tr>
-          </thead>
-          <tbody id="sch-list"></tbody>
-        </table>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>이름</th>
+                <th>날짜</th>
+                <th>카테고리</th>
+                <th>내용</th>
+                <th style="text-align:right;">관리</th>
+              </tr>
+            </thead>
+            <tbody id="sch-list"></tbody>
+          </table>
+        </div>
       </div>
-      <div class="tbl-empty" id="sch-empty" style="display: none;">기록 없음</div>
-    </div>
+      <div class="tbl-empty" id="sch-empty" style="display:none;">기록 없음</div>
+    </section>
 
-    <!-- CALENDAR PAGE -->
-    <div class="page" id="calendar">
-      <div class="page-hd">
-      
-        <p>월별 근태 및 일정을 한눈에 확인합니다</p>
-      </div>
-      
-      <!-- 오늘의 일정 섹션 -->
-      <div id="today-schedule-section" style="background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
-        <div style="font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-          <span style="font-size: 18px;">📅</span>
-          <span id="today-date-label">오늘의 일정</span>
+    <!-- ═══ 근태/일정 현황 달력 ═══ -->
+    <section class="page" id="calendar">
+
+      <div class="today-banner" id="today-schedule-section">
+        <div class="today-banner-hd">
+          <svg class="ic"><use href="#i-calendar-check"></use></svg>
+          <span id="today-date-label">오늘의 근태/일정</span>
         </div>
-        <div id="today-schedule-list" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
-          <div style="font-size: 13px; color: var(--text3);">일정이 없습니다.</div>
+        <div id="today-schedule-list">
+          <div class="today-none">오늘 등록된 근태·일정이 없습니다.</div>
         </div>
       </div>
-      
+
       <div class="cal-wrap">
         <div class="cal-hd">
           <div class="cal-title" id="cal-month">2026년 6월</div>
-          <div style="display: flex; gap: 8px;">
-            <button class="cal-nav-btn" onclick="calPrev()">‹</button>
+          <div class="cal-nav">
+            <button class="cal-nav-btn" onclick="calPrev()" aria-label="이전 달">
+              <svg class="ic"><use href="#i-chevron-left"></use></svg>
+            </button>
             <button class="btn-today" onclick="calToday()">오늘</button>
-            <button class="cal-nav-btn" onclick="calNext()">›</button>
-            <button class="btn-add" style="background: #217346; padding: 6px 13px; font-size: 12px;" onclick="exportAttSchExcel()">📊 엑셀로 저장</button>
+            <button class="cal-nav-btn" onclick="calNext()" aria-label="다음 달">
+              <svg class="ic"><use href="#i-chevron-right"></use></svg>
+            </button>
+            <div class="cal-legend">
+              <span><i style="background:#ec4899;"></i>근태</span>
+              <span><i style="background:#3b82f6;"></i>일정</span>
+            </div>
+            <button class="btn-excel btn-sm" onclick="exportAttSchExcel()" style="margin-left:6px;">
+              <svg class="ic"><use href="#i-download"></use></svg> 엑셀 저장
+            </button>
           </div>
         </div>
         <div class="cal-week-row">
@@ -609,132 +992,156 @@ tbody tr:hover td { background: var(--bg2); }
         </div>
         <div class="cal-grid" id="unified-cal"></div>
       </div>
-    </div>
-    <div class="page active" id="trouble">      <div class="page-hd">    
-      <P>설비, 조액, 공정 관련 트러블을 기록합니다</p>
-      </div>
+    </section>
+
+    <!-- ═══ TROUBLE 내역취합 ═══ -->
+    <section class="page active" id="trouble">
 
       <div class="tr-stat-bar">
         <div class="tr-stat-pill">
-          <div class="tr-stat-dot" style="background: #dd6b20;"></div>
-          <span>설비:</span>
+          <span class="tr-stat-dot" style="background:#ea580c;"></span>
+          <span>설비</span>
           <span class="tr-cnt" id="cnt-eq">0</span>
         </div>
         <div class="tr-stat-pill">
-          <div class="tr-stat-dot" style="background: #3182ce;"></div>
-          <span>조액:</span>
+          <span class="tr-stat-dot" style="background:#2563eb;"></span>
+          <span>조액</span>
           <span class="tr-cnt" id="cnt-sol">0</span>
         </div>
         <div class="tr-stat-pill">
-          <div class="tr-stat-dot" style="background: #38a169;"></div>
-          <span>공정:</span>
+          <span class="tr-stat-dot" style="background:#0f9d6e;"></span>
+          <span>공정</span>
           <span class="tr-cnt" id="cnt-proc">0</span>
         </div>
         <div class="tr-stat-pill">
-          <span>전체:</span>
+          <span class="tr-stat-dot" style="background:#0f172a;"></span>
+          <span>전체</span>
           <span class="tr-cnt" id="cnt-tr-total">0</span>
         </div>
       </div>
 
-      <button class="btn-pill" onclick="openTROUBLEForm()" style="margin-bottom: 16px;"><span class="btn-pill-icon">+</span> 신규 TROUBLE 등록</button>
-
-      <div class="form-panel" style="gap: 8px;">
-        <div class="form-group" style="flex: 1; min-width: 140px;">
+      <div class="form-panel" style="gap:12px;">
+        <div class="form-group" style="min-width:140px;">
           <label>품명</label>
           <input type="text" class="f-input" id="tr-search-product" placeholder="품명 검색" onkeyup="applyTROUBLEFilters()">
         </div>
-        <div class="form-group" style="flex: 1; min-width: 120px;">
+        <div class="form-group" style="min-width:120px;">
           <label>트러블 종류</label>
-          <select class="f-select" id="tr-search-type" onchange="applyTROUBLEFilters()">
-            <option value="">전체</option>
-            <option value="설비">설비</option>
-            <option value="조액">조액</option>
-            <option value="공정">공정</option>
-          </select>
+          <div class="select-wrap">
+            <select class="f-select" id="tr-search-type" onchange="applyTROUBLEFilters()">
+              <option value="">전체</option>
+              <option value="설비">설비</option>
+              <option value="조액">조액</option>
+              <option value="공정">공정</option>
+            </select>
+          </div>
         </div>
-        <div class="form-group" style="flex: 1; min-width: 120px;">
+        <div class="form-group" style="min-width:120px;">
           <label>호기</label>
-          <select class="f-select" id="tr-search-unit" onchange="applyTROUBLEFilters()">
-            <option value="">전체</option>
-            <option value="A-0">A-0</option>
-            <option value="A-1">A-1</option>
-            <option value="A-2">A-2</option>
-            <option value="A-3">A-3</option>
-            <option value="A-4">A-4</option>
-            <option value="A-5">A-5</option>
-            <option value="A-6">A-6</option>
-            <option value="고기능성레진">고기능성레진</option>
-          </select>
+          <div class="select-wrap">
+            <select class="f-select" id="tr-search-unit" onchange="applyTROUBLEFilters()">
+              <option value="">전체</option>
+              <option value="A-0">A-0</option>
+              <option value="A-1">A-1</option>
+              <option value="A-2">A-2</option>
+              <option value="A-3">A-3</option>
+              <option value="A-4">A-4</option>
+              <option value="A-5">A-5</option>
+              <option value="A-6">A-6</option>
+              <option value="고기능성레진">고기능성레진</option>
+            </select>
+          </div>
         </div>
-        <div class="form-group" style="flex: 1; min-width: 140px;">
+        <div class="form-group" style="min-width:140px;">
           <label>키워드</label>
           <input type="text" class="f-input" id="tr-search-keyword" placeholder="내용 검색" onkeyup="applyTROUBLEFilters()">
         </div>
-        <button class="btn-add" style="align-self: flex-end; background: #4e8a70;" onclick="resetTROUBLEFilters()">🔄 초기화</button>
-        <button class="btn-add" style="align-self: flex-end; background: #217346;" onclick="exportTROUBLEExcel()">📊 엑셀로 저장</button>
+        <div class="form-group btn-cell" style="flex-direction:row;gap:8px;">
+          <button class="btn-soft" onclick="resetTROUBLEFilters()">
+            <svg class="ic"><use href="#i-refresh"></use></svg> 초기화
+          </button>
+          <button class="btn-excel" onclick="exportTROUBLEExcel()">
+            <svg class="ic"><use href="#i-download"></use></svg> 엑셀 저장
+          </button>
+        </div>
       </div>
 
-      <div style="margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
-        <span class="tbl-count" id="tr-result-count">0건</span>
+      <div class="tr-toolbar">
+        <button class="btn-primary" onclick="openTROUBLEForm()">
+          <svg class="ic"><use href="#i-plus"></use></svg> 신규 TROUBLE 등록
+        </button>
+        <span class="tr-count tbl-count" id="tr-result-count">0건</span>
       </div>
 
       <div id="tr-recordList"></div>
-    </div>
+    </section>
 
-    <!-- NOTICE PAGE -->
-    <div class="page" id="notice">
-      <div class="page-hd">
-        <p>팀원에게 전달할 중요한 사항을 등록하고 관리합니다</p>
-      </div>
+    <!-- ═══ 중요전달 사항 ═══ -->
+    <section class="page" id="notice">
 
-      <div style="margin-bottom: 20px; display:flex; gap:10px;">
-        <button class="btn-pill" onclick="openNoticeForm()"><span class="btn-pill-icon">+</span> 전달사항 입력</button>
-        <button class="btn-pill" style="background:#3f7d5c;" onclick="openNoticeExcelImport()"><span class="btn-pill-icon">📋</span> 엑셀에서 붙여넣기</button>
+      <div class="tr-toolbar" style="margin-bottom:14px;">
+        <button class="btn-primary" onclick="openNoticeForm()">
+          <svg class="ic"><use href="#i-plus"></use></svg> 전달사항 입력
+        </button>
+        <button class="btn-excel" onclick="openNoticeExcelImport()">
+          <svg class="ic"><use href="#i-paste"></use></svg> 엑셀에서 붙여넣기
+        </button>
       </div>
 
       <div class="tbl-bar">
-        <input type="text" class="tbl-search" id="notice-search" placeholder="검색... (여러 키워드는 &로 구분, 예: 코팅&밸브&세척)" onkeyup="filterNotice()">
-        <button class="btn-add" style="background: #4e8a70; padding: 8px 14px; font-size: 12px;" onclick="resetNoticeSearch()">🔄 검색 초기화</button>
+        <div class="search-box" style="max-width:520px;">
+          <svg class="ic"><use href="#i-search"></use></svg>
+          <input type="text" class="tbl-search" id="notice-search" placeholder="검색… 여러 키워드는 &로 구분 (예: 코팅&밸브&세척)" onkeyup="filterNotice()">
+        </div>
+        <button class="btn-soft btn-sm" onclick="resetNoticeSearch()">
+          <svg class="ic"><use href="#i-refresh"></use></svg> 검색 초기화
+        </button>
         <span class="tbl-count" id="notice-count">0건</span>
       </div>
       <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>날짜</th>
-              <th>주간/야간</th>
-              <th>전달사항</th>
-              <th>작업</th>
-            </tr>
-          </thead>
-          <tbody id="notice-list"></tbody>
-        </table>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:120px;">날짜</th>
+                <th style="width:90px;">주간/야간</th>
+                <th>전달사항</th>
+                <th style="text-align:right;width:110px;">관리</th>
+              </tr>
+            </thead>
+            <tbody id="notice-list"></tbody>
+          </table>
+        </div>
       </div>
       <div class="tbl-empty" id="notice-empty" style="display:none;">등록된 전달사항이 없습니다</div>
-    </div>
+    </section>
+
   </div>
 </div>
 
-<!-- NOTICE EDIT MODAL -->
+<!-- ══════════ 전달사항 수정 모달 ══════════ -->
 <div class="edit-modal-bg" id="noticeEditBg" style="display:none;" onclick="if(event.target===this)closeNoticeEdit()">
-  <div class="edit-modal-box" style="max-width: 600px;">
-    <div class="edit-modal-title">✏️ 전달사항 수정</div>
-    <div class="edit-field">
-      <label>날짜</label>
-      <input type="date" class="edit-input" id="edit-notice-date">
+  <div class="edit-modal-box narrow">
+    <div class="edit-modal-hd">
+      <svg class="ic"><use href="#i-note"></use></svg>
+      <div class="edit-modal-title">전달사항 수정</div>
     </div>
-    <div class="edit-field">
-      <label>주간/야간</label>
-      <div style="display: flex; gap: 12px; align-items: center;">
-        <input type="radio" name="edit-notice-shift" id="edit-notice-shift-day" value="주간" style="cursor:pointer;">
-        <label for="edit-notice-shift-day" style="margin: 0; font-weight: 500; cursor: pointer;">주간</label>
-        <input type="radio" name="edit-notice-shift" id="edit-notice-shift-night" value="야간" style="cursor:pointer; margin-left: 16px;">
-        <label for="edit-notice-shift-night" style="margin: 0; font-weight: 500; cursor: pointer;">야간</label>
+    <div class="edit-modal-body">
+      <div class="edit-field">
+        <label>날짜</label>
+        <input type="date" class="edit-input" id="edit-notice-date">
       </div>
-    </div>
-    <div class="edit-field">
-      <label>전달사항</label>
-      <textarea class="edit-textarea" id="edit-notice-content" style="min-height:180px; resize: vertical;"></textarea>
+      <div class="edit-field">
+        <label>주간/야간</label>
+        <div class="radio-row">
+          <label><input type="radio" name="edit-notice-shift" id="edit-notice-shift-day" value="주간"> 주간</label>
+          <label><input type="radio" name="edit-notice-shift" id="edit-notice-shift-night" value="야간"> 야간</label>
+        </div>
+      </div>
+      <div class="edit-field">
+        <label>전달사항</label>
+        <textarea class="edit-textarea" id="edit-notice-content" style="min-height:180px;"></textarea>
+      </div>
     </div>
     <div class="edit-modal-btns">
       <button class="edit-m-cancel" onclick="closeNoticeEdit()">취소</button>
@@ -743,64 +1150,69 @@ tbody tr:hover td { background: var(--bg2); }
   </div>
 </div>
 
-<!-- TROUBLE FORM MODAL -->
-<div class="edit-modal-bg" id="troubleFormBg" style="display: none;" onclick="if(event.target===this)closeTROUBLEForm()">
+<!-- ══════════ TROUBLE 등록/수정 모달 ══════════ -->
+<div class="edit-modal-bg" id="troubleFormBg" style="display:none;" onclick="if(event.target===this)closeTROUBLEForm()">
   <div class="edit-modal-box">
-    <div class="edit-modal-title">➕ 신규 TROUBLE 등록</div>
-    
-    <div class="tr-form-panel">
-      <div class="form-section">
-        <div class="section-label">기본 정보</div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;">
-          <div class="tr-field">
-            <label>트러블 종류</label>
-            <div class="sel-wrap">
-              <select class="tr-select" id="tr-type">
-                <option value="">선택</option>
-                <option value="설비">설비</option>
-                <option value="조액">조액</option>
-                <option value="공정">공정</option>
-              </select>
+    <div class="edit-modal-hd">
+      <svg class="ic"><use href="#i-alert-triangle"></use></svg>
+      <div class="edit-modal-title" id="troubleFormTitle">신규 TROUBLE 등록</div>
+    </div>
+
+    <div class="edit-modal-body">
+      <div class="tr-form-panel">
+        <div class="form-section">
+          <div class="section-label"><svg class="ic"><use href="#i-clipboard-list"></use></svg> 기본 정보</div>
+          <div class="tr-grid-h4">
+            <div class="tr-field">
+              <label>트러블 종류</label>
+              <div class="sel-wrap">
+                <select class="tr-select" id="tr-type">
+                  <option value="">선택</option>
+                  <option value="설비">설비</option>
+                  <option value="조액">조액</option>
+                  <option value="공정">공정</option>
+                </select>
+              </div>
+            </div>
+            <div class="tr-field">
+              <label>날짜</label>
+              <input type="date" class="tr-input" id="tr-date">
+            </div>
+            <div class="tr-field">
+              <label>호기</label>
+              <div class="sel-wrap">
+                <select class="tr-select" id="tr-unit">
+                  <option value="">선택</option>
+                  <option value="A-0">A-0</option>
+                  <option value="A-1">A-1</option>
+                  <option value="A-2">A-2</option>
+                  <option value="A-3">A-3</option>
+                  <option value="A-4">A-4</option>
+                  <option value="A-5">A-5</option>
+                  <option value="A-6">A-6</option>
+                  <option value="고기능성레진">고기능성레진</option>
+                </select>
+              </div>
+            </div>
+            <div class="tr-field">
+              <label>품명</label>
+              <input type="text" class="tr-input" id="tr-product" placeholder="제품명">
             </div>
           </div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-label"><svg class="ic"><use href="#i-alert-triangle"></use></svg> TROUBLE 내용</div>
           <div class="tr-field">
-            <label>날짜</label>
-            <input type="date" class="tr-input" id="tr-date">
-          </div>
-          <div class="tr-field">
-            <label>호기</label>
-            <div class="sel-wrap">
-              <select class="tr-select" id="tr-unit">
-                <option value="">선택</option>
-                <option value="A-0">A-0</option>
-                <option value="A-1">A-1</option>
-                <option value="A-2">A-2</option>
-                <option value="A-3">A-3</option>
-                <option value="A-4">A-4</option>
-                <option value="A-5">A-5</option>
-                <option value="A-6">A-6</option>
-                <option value="고기능성레진">고기능성레진</option>
-              </select>
-            </div>
+            <textarea class="tr-textarea" id="tr-trouble" placeholder="발생한 문제를 상세히 기록해주세요"></textarea>
           </div>
         </div>
-        <div class="tr-field" style="margin-top: 14px;">
-          <label>품명</label>
-          <input type="text" class="tr-input" id="tr-product" placeholder="제품명">
-        </div>
-      </div>
 
-      <div class="form-section">
-        <div class="section-label">TROUBLE 내용</div>
-        <div class="tr-field">
-          <textarea class="tr-textarea" id="tr-trouble" placeholder="발생한 문제를 상세히 기록해주세요"></textarea>
-        </div>
-      </div>
-
-      <div class="form-section">
-        <div class="section-label">조치 사항</div>
-        <div class="tr-field">
-          <textarea class="tr-textarea" id="tr-action" placeholder="취한 조치를 기록해주세요"></textarea>
+        <div class="form-section">
+          <div class="section-label"><svg class="ic"><use href="#i-check"></use></svg> 조치 사항</div>
+          <div class="tr-field">
+            <textarea class="tr-textarea" id="tr-action" placeholder="취한 조치를 기록해주세요"></textarea>
+          </div>
         </div>
       </div>
     </div>
@@ -812,36 +1224,43 @@ tbody tr:hover td { background: var(--bg2); }
   </div>
 </div>
 
-<!-- EDIT MODALS -->
-<div class="edit-modal-bg" id="attEditBg" style="display: none;" onclick="if(event.target===this)closeAttEdit()">
-  <div class="edit-modal-box">
-    <div class="edit-modal-title">근태 수정</div>
-    <div class="edit-field">
-      <label>이름</label>
-      <input type="text" class="edit-input" id="edit-att-name">
+<!-- ══════════ 근태 수정 모달 ══════════ -->
+<div class="edit-modal-bg" id="attEditBg" style="display:none;" onclick="if(event.target===this)closeAttEdit()">
+  <div class="edit-modal-box mid">
+    <div class="edit-modal-hd">
+      <svg class="ic"><use href="#i-edit"></use></svg>
+      <div class="edit-modal-title">근태 수정</div>
     </div>
-    <div class="edit-field">
-      <label>시작날짜</label>
-      <input type="date" class="edit-input" id="edit-att-start-date">
-    </div>
-    <div class="edit-field" id="edit-att-end-date-group">
-      <label>종료날짜</label>
-      <input type="date" class="edit-input" id="edit-att-end-date">
-    </div>
-    <div class="edit-field">
-      <label>유형</label>
-      <select class="edit-select" id="edit-att-type" onchange="toggleEditAttEndDate()">
-        <option value="연차">연차</option>
-        <option value="오전반차">오전반차</option>
-        <option value="오후반차">오후반차</option>
-        <option value="시간차">시간차</option>
-        <option value="출근미기찰">출근미기찰</option>
-        <option value="퇴근미기찰">퇴근미기찰</option>
-      </select>
-    </div>
-    <div class="edit-field">
-      <label>내용</label>
-      <input type="text" class="edit-input" id="edit-att-content" placeholder="비고 입력">
+    <div class="edit-modal-body">
+      <div class="edit-field">
+        <label>이름</label>
+        <input type="text" class="edit-input" id="edit-att-name">
+      </div>
+      <div class="edit-field">
+        <label>시작날짜</label>
+        <input type="date" class="edit-input" id="edit-att-start-date">
+      </div>
+      <div class="edit-field" id="edit-att-end-date-group">
+        <label>종료날짜</label>
+        <input type="date" class="edit-input" id="edit-att-end-date">
+      </div>
+      <div class="edit-field">
+        <label>유형</label>
+        <div class="select-wrap">
+          <select class="edit-select" id="edit-att-type" onchange="toggleEditAttEndDate()">
+            <option value="연차">연차</option>
+            <option value="오전반차">오전반차</option>
+            <option value="오후반차">오후반차</option>
+            <option value="시간차">시간차</option>
+            <option value="출근미기찰">출근미기찰</option>
+            <option value="퇴근미기찰">퇴근미기찰</option>
+          </select>
+        </div>
+      </div>
+      <div class="edit-field">
+        <label>내용</label>
+        <input type="text" class="edit-input" id="edit-att-content" placeholder="비고 입력">
+      </div>
     </div>
     <div class="edit-modal-btns">
       <button class="edit-m-cancel" onclick="closeAttEdit()">취소</button>
@@ -850,29 +1269,37 @@ tbody tr:hover td { background: var(--bg2); }
   </div>
 </div>
 
-<div class="edit-modal-bg" id="schEditBg" style="display: none;" onclick="if(event.target===this)closeSchEdit()">
-  <div class="edit-modal-box">
-    <div class="edit-modal-title">일정 수정</div>
-    <div class="edit-field">
-      <label>이름</label>
-      <input type="text" class="edit-input" id="edit-sch-name">
+<!-- ══════════ 일정 수정 모달 ══════════ -->
+<div class="edit-modal-bg" id="schEditBg" style="display:none;" onclick="if(event.target===this)closeSchEdit()">
+  <div class="edit-modal-box mid">
+    <div class="edit-modal-hd">
+      <svg class="ic"><use href="#i-edit"></use></svg>
+      <div class="edit-modal-title">일정 수정</div>
     </div>
-    <div class="edit-field">
-      <label>날짜</label>
-      <input type="date" class="edit-input" id="edit-sch-date">
-    </div>
-    <div class="edit-field">
-      <label>카테고리</label>
-      <select class="edit-select" id="edit-sch-category">
-        <option value="교육">교육</option>
-        <option value="면담">면담</option>
-        <option value="일정">일정</option>
-        <option value="기타">기타</option>
-      </select>
-    </div>
-    <div class="edit-field">
-      <label>내용</label>
-      <textarea class="edit-textarea" id="edit-sch-content"></textarea>
+    <div class="edit-modal-body">
+      <div class="edit-field">
+        <label>이름</label>
+        <input type="text" class="edit-input" id="edit-sch-name">
+      </div>
+      <div class="edit-field">
+        <label>날짜</label>
+        <input type="date" class="edit-input" id="edit-sch-date">
+      </div>
+      <div class="edit-field">
+        <label>카테고리</label>
+        <div class="select-wrap">
+          <select class="edit-select" id="edit-sch-category">
+            <option value="교육">교육</option>
+            <option value="면담">면담</option>
+            <option value="일정">일정</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+      </div>
+      <div class="edit-field">
+        <label>내용</label>
+        <textarea class="edit-textarea" id="edit-sch-content"></textarea>
+      </div>
     </div>
     <div class="edit-modal-btns">
       <button class="edit-m-cancel" onclick="closeSchEdit()">취소</button>
@@ -881,10 +1308,10 @@ tbody tr:hover td { background: var(--bg2); }
   </div>
 </div>
 
-<!-- DELETE CONFIRM MODAL -->
-<div class="modal-bg" id="deleteConfirm" style="display: none;">
+<!-- ══════════ 삭제 확인 모달 ══════════ -->
+<div class="modal-bg" id="deleteConfirm" style="display:none;">
   <div class="modal-box">
-    <div class="modal-icon">⚠️</div>
+    <div class="modal-icon"><svg class="ic"><use href="#i-alert-triangle"></use></svg></div>
     <div class="modal-title">삭제 확인</div>
     <div class="modal-desc" id="deleteMsg"></div>
     <div class="modal-btns">
@@ -894,23 +1321,23 @@ tbody tr:hover td { background: var(--bg2); }
   </div>
 </div>
 
-<!-- PASSWORD MODAL -->
-<div class="modal-bg" id="pwModal" style="display: none;">
-  <div class="modal-box">
-    <div class="modal-icon">🔐</div>
+<!-- ══════════ 비밀번호 확인 모달 ══════════ -->
+<div class="modal-bg" id="pwModal" style="display:none;">
+  <div class="modal-box" style="width:340px;">
+    <div class="modal-icon blue"><svg class="ic"><use href="#i-lock"></use></svg></div>
     <div class="modal-title">비밀번호 확인</div>
-    <div class="edit-field" style="margin-bottom: 20px;">
+    <div class="modal-desc">수정·삭제하려면 비밀번호가 필요합니다.</div>
+    <div class="edit-field" style="margin-bottom:18px;">
       <input type="password" class="edit-input" id="pwInput" placeholder="비밀번호 입력" onkeypress="if(event.key==='Enter')checkPassword()">
     </div>
     <div class="modal-btns">
       <button class="m-cancel" onclick="cancelPW()">취소</button>
-      <button class="m-confirm" onclick="checkPassword()">확인</button>
+      <button class="m-confirm blue" onclick="checkPassword()">확인</button>
     </div>
   </div>
 </div>
 
 <div id="toast-wrap"></div>
-
 
 <!-- Firebase 연동: 모바일 버전과 동일한 데이터를 실시간으로 공유합니다 -->
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
@@ -932,6 +1359,13 @@ const FB_PATH = '코팅반_통합관리';
 
 <script>
 const ADMIN_PW = '2580';
+// ── 인라인 SVG 아이콘 헬퍼 (상단 스프라이트 심볼 참조) ──
+const IC = (name, cls) => `<svg class="ic${cls ? ' ' + cls : ''}"><use href="#i-${name}"></use></svg>`;
+
+/* 목록 배지 색상표 (캘린더 칩과 동일한 톤) */
+const ATT_TYPE_BADGE = {'연차':'ba','오전반차':'bw','오후반차':'bw','시간차':'bp','출근미기찰':'bc','퇴근미기찰':'bc'};
+const SCH_CAT_BADGE = {'교육':'ba','면담':'bw','일정':'bs','기타':'bp'};
+
 function getTogglePW(){
   const d = new Date();
   const y = d.getFullYear();
@@ -1021,7 +1455,13 @@ function switchPage(page){
   document.getElementById(page).classList.add('active');
   currentPage = page;
   
-  const titles = {attendance:'👬 개인 근태 등록', schedule:'📅 일정 등록', calendar:'📆 근태/일정 현황 달력', trouble:'⚠️ TROUBLE 내역', notice:'📢 중요전달 사항'};
+  const titles = {attendance:'개인 근태 등록', schedule:'일정 등록', calendar:'근태/일정 현황 달력', trouble:'TROUBLE 내역취합', notice:'중요전달 사항'};
+  
+  const subtitles = {attendance:'팀원의 근무 현황을 기록하고 관리합니다', schedule:'주요 일정과 미팅을 등록합니다', calendar:'월별 근태·일정을 한눈에 확인합니다', trouble:'설비·조액·공정 트러블과 조치 사항을 기록합니다', notice:'팀원에게 전달할 중요 사항을 등록·관리합니다'};
+  
+  const crumbEl = document.getElementById('pageCrumb');
+  
+  if(crumbEl) crumbEl.textContent = subtitles[page] || '';
   document.getElementById('pageTitle').textContent = titles[page];
   
   if(page==='attendance'){
@@ -1195,11 +1635,11 @@ function renderAttTable(list){
       <tr>
         <td${tdStyle}>${r.name}</td>
         <td${tdStyle}>${r.startDate ? (r.startDate === r.endDate ? r.startDate : r.startDate + ' ~ ' + r.endDate) : r.date}</td>
-        <td><span class="badge ba"${hl ? ' style="background:rgba(220,38,38,0.12);color:#dc2626;"' : ''}>${r.type}</span></td>
+        <td><span class="badge ${ATT_TYPE_BADGE[r.type]||'ba'}"${hl ? ' style="background:rgba(220,38,38,0.12);color:#dc2626;"' : ''}>${r.type}</span></td>
         <td${tdStyle}>${r.content||'—'}</td>
-        <td style="text-align:right;">
-          <button class="btn-edit" onclick="editAttendance(${r.id})">✏️</button>
-          <button class="btn-del" onclick="deleteAttendance(${r.id})">🗑</button>
+        <td class="actions">
+          <button class="icon-btn edit" title="수정" onclick="editAttendance(${r.id})">${IC('edit')}</button>
+          <button class="icon-btn del" title="삭제" onclick="deleteAttendance(${r.id})">${IC('trash')}</button>
         </td>
       </tr>
     `;
@@ -1295,11 +1735,11 @@ function renderSchTable(list){
       <tr>
         <td>${r.name}</td>
         <td>${r.date}</td>
-        <td><span class="badge bc">${r.category}</span></td>
+        <td><span class="badge ${SCH_CAT_BADGE[r.category]||'ba'}">${r.category}</span></td>
         <td>${r.content||'—'}</td>
-        <td style="text-align:right;">
-          <button class="btn-edit" onclick="editSchedule(${r.id})">✏️</button>
-          <button class="btn-del" onclick="deleteSchedule(${r.id})">🗑</button>
+        <td class="actions">
+          <button class="icon-btn edit" title="수정" onclick="editSchedule(${r.id})">${IC('edit')}</button>
+          <button class="icon-btn del" title="삭제" onclick="deleteSchedule(${r.id})">${IC('trash')}</button>
         </td>
       </tr>
     `).join('');
@@ -1319,6 +1759,8 @@ function openTROUBLEForm(){
     document.getElementById('tr-action').value='';
   }
   // 수정 모드: 기존 데이터 유지 (editTROUBLE에서 이미 세팅됨)
+  const tEl = document.getElementById('troubleFormTitle');
+  if(tEl) tEl.textContent = editingId ? 'TROUBLE 수정' : '신규 TROUBLE 등록';
   document.getElementById('troubleFormBg').style.display='flex';
 }
 
@@ -1477,35 +1919,35 @@ function exportTROUBLEExcel(){
 function renderTROUBLEList(list){
   const el=document.getElementById('tr-recordList');
   if(!list.length){
-    el.innerHTML=`<div class="tr-empty-state"><div class="ei">📭</div><p>해당하는 트러블 기록이 없습니다.</p></div>`;
+    el.innerHTML=`<div class="empty-state">${IC('inbox')}<p>해당하는 트러블 기록이 없습니다.</p></div>`;
     return;
   }
-  const icons={'설비':'⚙️','조액':'🧪','공정':'📊'};
+  const typeIcon={'설비':'gear','조액':'flask','공정':'chart'};
   const badgeClass={'설비':'badge-eq','조액':'badge-sol','공정':'badge-proc'};
   const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date));
   el.innerHTML=sorted.map(r=>`
-    <div class="tr-record-card">
-      <div class="tr-record-top">
-        <span class="tr-badge ${badgeClass[r.type]}">${icons[r.type]} ${r.type}</span>
-        <span class="tr-record-date">${r.date}</span>
-        <span class="tr-record-product">${r.product}</span>
-        <span class="tr-record-unit">${r.unit}</span>
-      </div>
-      <div class="tr-record-cols">
-        <div>
-          <div class="tr-record-label">트러블 내용</div>
-          <div class="tr-record-text">${r.trouble}</div>
-        </div>
-        <div>
-          <div class="tr-record-label">조치 사항</div>
-          <div class="tr-record-text">${r.action||'—'}</div>
+    <article class="tr-card">
+      <div class="tr-card-hd">
+        <span class="tr-badge ${badgeClass[r.type]||'badge-eq'}">${IC(typeIcon[r.type]||'gear')}${r.type}</span>
+        <span class="tr-date">${r.date}</span>
+        <span class="tr-product">${r.product}</span>
+        <span class="tr-unit">${r.unit}</span>
+        <div class="tr-actions">
+          <button class="icon-btn edit" title="수정" onclick="editTROUBLE(${r.id})">${IC('edit')}</button>
+          <button class="icon-btn del" title="삭제" onclick="deleteTROUBLE(${r.id})">${IC('trash')}</button>
         </div>
       </div>
-      <div class="tr-record-footer">
-        <button class="tr-action-btn edit-btn" onclick="editTROUBLE(${r.id})">✏️ 수정</button>
-        <button class="tr-action-btn del-btn" onclick="deleteTROUBLE(${r.id})">🗑 삭제</button>
+      <div class="tr-cols">
+        <div class="tr-col">
+          <div class="tr-col-label">${IC('alert-triangle')}트러블 내용</div>
+          <div class="tr-text">${r.trouble}</div>
+        </div>
+        <div class="tr-col col-action">
+          <div class="tr-col-label">${IC('check')}조치 사항</div>
+          <div class="tr-text">${r.action||'—'}</div>
+        </div>
       </div>
-    </div>
+    </article>
   `).join('');
 }
 
@@ -1522,8 +1964,7 @@ function renderUnifiedCalendar(){
   for(let i=0;i<fd;i++)html+='<div class="cal-cell other"></div>';
   for(let d=1;d<=dm;d++){
     const date=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const todayObj = new Date();
-    const today = `${todayObj.getFullYear()}-${String(todayObj.getMonth()+1).padStart(2,'0')}-${String(todayObj.getDate()).padStart(2,'0')}`;
+    const today = getTodayKR();
     const attEvents=attData.filter(r=>{
       const start = r.startDate || r.date;
       const end = r.endDate || r.date;
@@ -1538,33 +1979,39 @@ function renderUnifiedCalendar(){
     schEvents.forEach(e => allEventsInfo += `[${e.category}] ${e.name}${e.content ? ' - ' + e.content : ''}\n`);
     
     let eventHtml = '';
+    const catClass = {'교육':'ev-edu','면담':'ev-meet','일정':'ev-sch','기타':'ev-etc'};
     eventHtml += attEvents.map(e=>{
-      const style = isThisWeekCardMiss(e)
-        ? 'border-left-color: #dc2626; color: #dc2626; font-weight: 700;'
-        : 'border-left-color: #ec4899;';
-      return `<div class="cal-ev" style="${style}" title="[근태] ${e.name} - ${e.type}${e.content ? ' (' + e.content + ')' : ''}">${e.name} ${e.type}${e.content ? ' (' + e.content + ')' : ''}</div>`;
+      const miss = isThisWeekCardMiss(e);
+      const tip = `[근태] ${e.name} - ${e.type}${e.content ? ' (' + e.content + ')' : ''}`;
+      return `<div class="cal-ev cal-ev-att${miss ? ' miss' : ''}" title="${tip}">${e.name} ${e.type}${e.content ? ' (' + e.content + ')' : ''}</div>`;
     }).join('');
-    eventHtml += schEvents.map(e=>`<div class="cal-ev" style="border-left-color: ${categoryColors[e.category]||'#a78bfa'};" title="[${e.category}] ${e.name}${e.content ? ' - ' + e.content : ''}">${e.name}${e.content ? ' - ' + e.content : ''}</div>`).join('');
+    eventHtml += schEvents.map(e=>{
+      const tip = `[${e.category}] ${e.name}${e.content ? ' - ' + e.content : ''}`;
+      return `<div class="cal-ev ${catClass[e.category]||'ev-etc'}" title="${tip}">${e.name}${e.content ? ' - ' + e.content : ''}</div>`;
+    }).join('');
     
+    const col = (fd + d - 1) % 7; // 0=일 ... 6=토
     html+=`<div class="cal-cell ${date===today?'today':''}" title="${allEventsInfo}">
-      <div class="cell-num ${date===today?'today-num':''}">
-        ${d}${date===today?'<span class="today-dot"></span>':''}
+      <div class="cell-top">
+        <span class="cell-num ${col===0?'sun':col===6?'sat':''} ${date===today?'today-num':''}">${d}</span>
       </div>
       ${eventHtml}
     </div>`;
   }
-  const rd=42-(fd+dm);
+  // 해당 월에 필요한 주 수만큼만 셀을 채웁니다(빈 6주 행 방지)
+  const totalCells=Math.ceil((fd+dm)/7)*7;
+  const rd=totalCells-(fd+dm);
   for(let i=0;i<rd;i++)html+='<div class="cal-cell other"></div>';
   
   document.getElementById('unified-cal').innerHTML=html;
   
   // 오늘의 일정 렌더링
-  const todayObj = new Date();
-  const today = `${todayObj.getFullYear()}-${String(todayObj.getMonth()+1).padStart(2,'0')}-${String(todayObj.getDate()).padStart(2,'0')}`;
-  const d = todayObj.getDate();
-  const month = todayObj.getMonth() + 1;
+  const today = getTodayKR();
+  const _dp = today.split('-').map(Number);
+  const d = _dp[2];
+  const month = _dp[1];
   const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
-  const dayName = dayNames[todayObj.getDay()];
+  const dayName = dayNames[new Date(Date.UTC(_dp[0], _dp[1]-1, _dp[2])).getUTCDay()];
   
   const todayAttEvents = attData.filter(r => {
     const start = r.startDate || r.date;
@@ -1577,23 +2024,21 @@ function renderUnifiedCalendar(){
   
   let todayScheduleHtml = '';
   const dayStr = String(d).padStart(2, '0');
-  document.getElementById('today-date-label').textContent = `오늘 (${month}월 ${dayStr}일, ${dayName}요일)`;
+  document.getElementById('today-date-label').textContent =
+    `오늘 (${month}월 ${dayStr}일, ${dayName}요일)`;
   
   if (todayAttEvents.length === 0 && todaySchEvents.length === 0) {
-    todayScheduleHtml = '<div style="font-size: 13px; color: var(--text3);">일정이 없습니다.</div>';
+    todayScheduleHtml = '<div class="today-none">오늘 등록된 근태·일정이 없습니다.</div>';
   } else {
     todayAttEvents.forEach(e => {
-      todayScheduleHtml += `<div style="display: inline-block; padding: 6px 12px; background: rgba(236, 72, 153, 0.12); border-left: 3px solid #ec4899; border-radius: 5px; font-size: 12px; color: var(--text); white-space: nowrap;">
-        [근태] ${e.name} - ${e.type}${e.content ? ' (' + e.content + ')' : ''}
-      </div>`;
+      const tip = `[근태] ${e.name} - ${e.type}${e.content ? ' (' + e.content + ')' : ''}`;
+      todayScheduleHtml += `<span class="today-chip att" title="${tip}"><span class="tag">근태</span>${e.name} · ${e.type}${e.content ? ' (' + e.content + ')' : ''}</span>`;
     });
     
     todaySchEvents.forEach(e => {
       const color = categoryColors[e.category] || '#a78bfa';
-      const bgColor = color + '14';
-      todayScheduleHtml += `<div style="display: inline-block; padding: 6px 12px; background: ${bgColor}; border-left: 3px solid ${color}; border-radius: 5px; font-size: 12px; color: var(--text); white-space: nowrap;">
-        [${e.category}] ${e.name}${e.content ? ' - ' + e.content : ''}
-      </div>`;
+      const tip = `[${e.category}] ${e.name}${e.content ? ' - ' + e.content : ''}`;
+      todayScheduleHtml += `<span class="today-chip" style="background:${color}2e;border-color:${color}70;" title="${tip}"><span class="tag">${e.category}</span>${e.name}${e.content ? ' - ' + e.content : ''}</span>`;
     });
   }
   
@@ -1790,29 +2235,29 @@ function openNoticeForm(){
 <title>전달사항 입력</title>
 <style>
   *{box-sizing:border-box;}
-  body{font-family:'Malgun Gothic','맑은 고딕',-apple-system,sans-serif;background:#eef0f5;color:#1a2035;padding:26px;margin:0;}
-  h2{font-size:17px;margin:0 0 20px;color:#1a2035;}
+  body{font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif;background:#f4f6fa;color:#0f172a;padding:26px;margin:0;}
+  h2{font-size:17px;margin:0 0 20px;color:#0f172a;}
   .field{margin-bottom:18px;}
-  label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:#56617a;}
-  input[type=date]{padding:9px 10px;border:1px solid #c4c9d8;border-radius:6px;font-size:13px;width:200px;background:#fff;}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:#475569;}
+  input[type=date]{padding:9px 10px;border:1px solid #cfd8e6;border-radius:6px;font-size:13px;width:200px;background:#fff;}
   .shift-row{display:flex;gap:6px;align-items:center;}
-  .shift-row label{display:inline;font-weight:500;margin:0;color:#1a2035;cursor:pointer;}
+  .shift-row label{display:inline;font-weight:500;margin:0;color:#0f172a;cursor:pointer;}
   .shift-row input{cursor:pointer;}
-  .lines-wrap{border:1px solid #dde1eb;border-radius:8px;padding:14px;background:#fff;}
+  .lines-wrap{border:1px solid #e2e8f0;border-radius:8px;padding:14px;background:#fff;}
   .line-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
   .line-row:last-child{margin-bottom:0;}
-  .line-num{width:20px;font-size:12px;color:#98a0b8;text-align:right;flex-shrink:0;}
-  .line-input{flex:1;padding:8px 10px;border:1px solid #c4c9d8;border-radius:6px;font-size:13px;font-family:inherit;}
-  .line-input:focus{outline:none;border-color:#7060a8;}
-  .hint{font-size:11.5px;color:#98a0b8;margin-top:8px;}
+  .line-num{width:20px;font-size:12px;color:#94a3b8;text-align:right;flex-shrink:0;}
+  .line-input{flex:1;padding:8px 10px;border:1px solid #cfd8e6;border-radius:6px;font-size:13px;font-family:inherit;}
+  .line-input:focus{outline:none;border-color:#2563eb;}
+  .hint{font-size:11.5px;color:#94a3b8;margin-top:8px;}
   .btns{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;}
   button{padding:10px 22px;border-radius:6px;border:none;font-size:13px;font-weight:600;cursor:pointer;}
-  .btn-cancel{background:#e2e5ee;color:#56617a;}
-  .btn-cancel:hover{background:#d4d8e4;}
-  .btn-save{background:#7060a8;color:#fff;}
-  .btn-save:hover{background:#5f4f92;}
+  .btn-cancel{background:#eef2f8;color:#475569;}
+  .btn-cancel:hover{background:#e2e8f0;}
+  .btn-save{background:#2563eb;color:#fff;}
+  .btn-save:hover{background:#1d4ed8;}
 </style></head><body>
-  <h2>📝 전달사항 입력</h2>
+  <h2>전달사항 입력</h2>
   <div class="field">
     <label>날짜</label>
     <input type="date" id="nf-date" value="${today}">
@@ -1913,33 +2358,33 @@ function openNoticeExcelImport(){
 <title>엑셀에서 붙여넣기</title>
 <style>
   *{box-sizing:border-box;}
-  body{font-family:'Malgun Gothic','맑은 고딕',-apple-system,sans-serif;background:#eef0f5;color:#1a2035;padding:26px;margin:0;}
-  h2{font-size:17px;margin:0 0 6px;color:#1a2035;}
-  .desc{font-size:12.5px;color:#67708a;margin-bottom:16px;line-height:1.5;}
+  body{font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif;background:#f4f6fa;color:#0f172a;padding:26px;margin:0;}
+  h2{font-size:17px;margin:0 0 6px;color:#0f172a;}
+  .desc{font-size:12.5px;color:#64748b;margin-bottom:16px;line-height:1.5;}
   .field{margin-bottom:16px;}
-  label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:#56617a;}
-  textarea{width:100%;padding:10px;border:1px solid #c4c9d8;border-radius:6px;font-size:12.5px;font-family:inherit;min-height:130px;resize:vertical;}
-  textarea:focus{outline:none;border-color:#3f7d5c;}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:#475569;}
+  textarea{width:100%;padding:10px;border:1px solid #cfd8e6;border-radius:6px;font-size:12.5px;font-family:inherit;min-height:130px;resize:vertical;}
+  textarea:focus{outline:none;border-color:#0f9d6e;}
   .btn-row{display:flex;gap:10px;margin-bottom:8px;}
   button{padding:9px 18px;border-radius:6px;border:none;font-size:13px;font-weight:600;cursor:pointer;}
-  .btn-parse{background:#3f7d5c;color:#fff;}
-  .btn-parse:hover{background:#336249;}
-  .btn-cancel{background:#e2e5ee;color:#56617a;}
-  .btn-cancel:hover{background:#d4d8e4;}
-  .btn-save{background:#7060a8;color:#fff;}
-  .btn-save:hover{background:#5f4f92;}
-  .preview-wrap{border:1px solid #dde1eb;border-radius:8px;background:#fff;max-height:340px;overflow:auto;margin-top:6px;}
+  .btn-parse{background:#0f9d6e;color:#fff;}
+  .btn-parse:hover{background:#0b7a56;}
+  .btn-cancel{background:#eef2f8;color:#475569;}
+  .btn-cancel:hover{background:#e2e8f0;}
+  .btn-save{background:#2563eb;color:#fff;}
+  .btn-save:hover{background:#1d4ed8;}
+  .preview-wrap{border:1px solid #e2e8f0;border-radius:8px;background:#fff;max-height:340px;overflow:auto;margin-top:6px;}
   table{width:100%;border-collapse:collapse;font-size:12px;}
-  th,td{padding:7px 9px;border-bottom:1px solid #eef0f5;text-align:left;vertical-align:top;}
-  th{background:#f6f7fb;color:#56617a;position:sticky;top:0;}
-  td.date-col{white-space:nowrap;color:#3f7d5c;font-weight:600;}
+  th,td{padding:7px 9px;border-bottom:1px solid #f4f6fa;text-align:left;vertical-align:top;}
+  th{background:#f8fafc;color:#475569;position:sticky;top:0;}
+  td.date-col{white-space:nowrap;color:#0f9d6e;font-weight:600;}
   td.shift-col{white-space:nowrap;}
   td.content-col{white-space:pre-wrap;}
-  .empty-msg{padding:16px;color:#98a0b8;font-size:12.5px;text-align:center;}
-  .count-msg{font-size:12.5px;color:#56617a;margin:10px 0;}
+  .empty-msg{padding:16px;color:#94a3b8;font-size:12.5px;text-align:center;}
+  .count-msg{font-size:12.5px;color:#475569;margin:10px 0;}
   .btns{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;}
 </style></head><body>
-  <h2>📋 엑셀에서 붙여넣기 (전달사항 일괄 등록)</h2>
+  <h2>엑셀에서 붙여넣기 (전달사항 일괄 등록)</h2>
   <div class="desc">
     인수인계 엑셀에서 <b>날짜(A열) ~ 특이사항(D열)</b> 범위를 드래그로 선택 후 복사(Ctrl+C)하여 아래에 붙여넣으세요(Ctrl+V).<br>
     B열(인수인계)과 D열(특이사항 및 조치내용)만 사용하며, C열(확인)은 무시됩니다.<br>
@@ -1950,7 +2395,7 @@ function openNoticeExcelImport(){
     <textarea id="nei-paste" placeholder="여기에 엑셀 범위를 붙여넣으세요 (Ctrl+V)"></textarea>
   </div>
   <div class="btn-row">
-    <button class="btn-parse" onclick="doParse()">🔍 미리보기 생성</button>
+    <button class="btn-parse" onclick="doParse()">미리보기 생성</button>
   </div>
   <div class="count-msg" id="nei-count"></div>
   <div class="preview-wrap">
@@ -2103,6 +2548,34 @@ function filterNotice(){
   renderNoticeTable(filtered);
 }
 
+
+// 전달사항 정렬 키: 날짜(YYYY-MM-DD / YYYY.MM.DD / YYYY/MM/DD 모두 인식) — 큰 값이 최신
+function noticeDateKey(r){
+  const s = String((r && r.date) || '').trim();
+  const m = s.match(/(\d{4})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/);
+  if(!m) return -1; // 날짜를 읽을 수 없는 항목은 맨 아래로
+  return Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]);
+}
+// 등록 순서 키: createdAt(숫자)이 있으면 그것을, 없으면 등록 시각 기반 id를 사용
+function noticeRegKey(r){
+  if(!r) return 0;
+  const c = r.createdAt;
+  if(typeof c === 'number' && isFinite(c)) return c;
+  if(typeof c === 'string' && c.trim() && isFinite(Number(c))) return Number(c);
+  const n = Number(r.id);
+  if(isFinite(n)) return n;
+  const digits = String(r.id == null ? '' : r.id).replace(/\D/g, '');
+  return digits ? Number(digits) : 0;
+}
+// 최신 날짜가 맨 위, 같은 날짜면 최신 등록이 맨 위 (인수 배열은 건드리지 않음)
+function sortNoticeNewest(list){
+  return [...list].sort((a, b) => {
+    const da = noticeDateKey(a), db = noticeDateKey(b);
+    if(da !== db) return db - da;
+    return noticeRegKey(b) - noticeRegKey(a);
+  });
+}
+
 function renderNoticeTable(list){
   const el = document.getElementById('notice-list');
   const empty = document.getElementById('notice-empty');
@@ -2111,15 +2584,15 @@ function renderNoticeTable(list){
     empty.style.display = 'block';
   } else {
     empty.style.display = 'none';
-    const sorted = [...list].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+    const sorted = sortNoticeNewest(list); // 최신 날짜순(같은 날짜면 최신 등록이 위)
     el.innerHTML = sorted.map(r => `
       <tr>
         <td>${r.date}</td>
         <td style="text-align:center; font-weight: 500;">${r.shift}</td>
         <td style="white-space:pre-wrap; max-width:450px;">${r.content}</td>
-        <td style="text-align:right; white-space:nowrap;">
-          <button class="btn-edit" onclick="editNotice(${r.id})">✏️</button>
-          <button class="btn-del" onclick="deleteNotice(${r.id})">🗑</button>
+        <td class="actions">
+          <button class="icon-btn edit" title="수정" onclick="editNotice(${r.id})">${IC('edit')}</button>
+          <button class="icon-btn del" title="삭제" onclick="deleteNotice(${r.id})">${IC('trash')}</button>
         </td>
       </tr>
     `).join('');
@@ -2211,4 +2684,35 @@ window.onload=async ()=>{
 };
 </script>
 
-</body></html>
+<script>
+/* UI 전용 스크립트 (시계 · 모바일 사이드바) — 데이터 로직과 무관 */
+(function(){
+  var DOW = ['일','월','화','수','목','금','토'];
+  var dateEl = document.getElementById('topbarDate');
+  var clockEl = document.getElementById('topbarClock');
+  function tick(){
+    var now = new Date();
+    var kr = new Date(now.toLocaleString('en-US', {timeZone:'Asia/Seoul'}));
+    if(dateEl) dateEl.textContent = kr.getFullYear() + '.' +
+      String(kr.getMonth()+1).padStart(2,'0') + '.' +
+      String(kr.getDate()).padStart(2,'0') + ' (' + DOW[kr.getDay()] + ')';
+    if(clockEl) clockEl.textContent = String(kr.getHours()).padStart(2,'0') + ':' + String(kr.getMinutes()).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 15000);
+
+  window.toggleSidebar = function(){
+    document.body.classList.toggle('sb-open');
+  };
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('.sidebar .nav-btn');
+    if(btn && window.innerWidth <= 900) document.body.classList.remove('sb-open');
+  });
+  window.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') document.body.classList.remove('sb-open');
+  });
+})();
+</script>
+
+</body>
+</html>
