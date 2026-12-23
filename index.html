@@ -758,6 +758,165 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
   .cell-top .sh-chip .sh-k{width:10px; height:10px; font-size:7px;}
   .cell-top .sh-chip .sh-dot{height:13px; padding:0 3px; font-size:7.5px;}
 }
+/* ═══════════ v12: 시크릿 근태 통계 (미기찰 · 연차/반차) — 차분한 플랫 화이트 ═══════════ */
+.st-filter{
+  background:#fff; border:1px solid var(--border); border-radius:12px; box-shadow:none;
+  padding:14px 16px; margin-bottom:14px; display:flex; flex-direction:column; gap:10px;
+}
+.st-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.st-row-2{padding-top:10px; border-top:1px solid var(--border);}
+.st-seg{
+  display:inline-flex; align-items:center; background:#f1f5f9; border:1px solid var(--border);
+  border-radius:10px; padding:3px; gap:2px; flex-shrink:0;
+}
+.st-seg-btn{
+  height:30px; padding:0 16px; border:1px solid transparent; border-radius:7px; background:transparent;
+  color:var(--text-2); font-family:inherit; font-size:12.5px; font-weight:500; letter-spacing:-.1px;
+  cursor:pointer; white-space:nowrap; transition:background .15s, color .15s, border-color .15s;
+}
+.st-seg-btn:hover{color:var(--text);}
+.st-seg-btn.active{background:#fff; border-color:var(--border-2); color:var(--text); font-weight:600;}
+.st-pills{display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;}
+.st-pill{
+  height:28px; padding:0 11px; border:1px solid var(--border); border-radius:8px; background:#fff;
+  color:var(--text-2); font-family:inherit; font-size:11.5px; font-weight:500; letter-spacing:-.1px;
+  cursor:pointer; white-space:nowrap; transition:background .15s, border-color .15s, color .15s;
+}
+.st-pill:hover{border-color:#cbd5e1; color:var(--text);}
+.st-pill.active{background:#eef2f7; border-color:#b9c5d5; color:var(--text); font-weight:600;}
+.st-search{flex:0 1 220px; max-width:220px; min-width:150px; margin-left:auto;}
+.st-search .tbl-search{height:36px; font-size:12.5px;}
+.st-export{flex-shrink:0; height:36px;}
+.st-presets{display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;}
+.st-custom{display:inline-flex; align-items:center; gap:6px;}
+.st-date{
+  height:32px; padding:0 9px; border:1px solid var(--border-2); border-radius:8px; background:#fff;
+  color:var(--text); font-family:inherit; font-size:12px; font-weight:500;
+}
+.st-date:hover{border-color:#bcc8db;}
+.st-date:focus{outline:none; border-color:var(--cobalt); box-shadow:0 0 0 3px rgba(37,99,235,.13);}
+.st-tilde{color:var(--text-3); font-size:12px;}
+.st-month-wrap{flex:0 0 auto; display:inline-flex;}
+.st-select{
+  width:128px; height:32px; padding:0 28px 0 10px; font-size:12px; border-radius:8px; background:#fff;
+  border:1px solid var(--border-2); color:var(--text); font-family:inherit; font-weight:500;
+}
+.st-month-wrap::after{right:11px;}
+.st-range-note{
+  margin-left:auto; font-size:11.5px; font-weight:500; color:#94a3b8;
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+
+/* KPI 카드 */
+.st-kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:14px;}
+.st-kpis.cols-5{grid-template-columns:repeat(5,1fr);}
+.st-kpi{
+  background:#fff; border:1px solid var(--border); border-radius:12px; box-shadow:none;
+  padding:14px 16px; min-width:0;
+}
+.st-kpi-label{
+  font-size:11.5px; font-weight:500; color:#7b8798; letter-spacing:-.1px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.st-kpi-num{
+  margin-top:6px; font-size:25px; font-weight:600; letter-spacing:-.8px; line-height:1.1;
+  color:#0f172a; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.st-kpi-unit{margin-left:3px; font-size:12px; font-weight:500; color:#7b8798; letter-spacing:0;}
+.st-kpi-name{font-size:17px; font-weight:600; letter-spacing:-.4px;}
+.st-kpi-sub{
+  margin-top:5px; font-size:11.5px; font-weight:500; color:#8a97a8;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums;
+}
+
+/* 카드 · 표 */
+.st-card{
+  background:#fff; border:1px solid var(--border); border-radius:12px; box-shadow:none;
+  overflow:hidden; margin-bottom:14px;
+}
+.st-card-hd{display:flex; align-items:center; gap:10px; padding:13px 18px; border-bottom:1px solid var(--border);}
+.st-card-title{
+  display:inline-flex; align-items:center; gap:7px; font-size:13.5px; font-weight:600;
+  letter-spacing:-.2px; color:var(--text);
+}
+.st-card-title .ic{width:15px; height:15px; color:#64748b;}
+.st-card-note{
+  margin-left:auto; font-size:11.5px; font-weight:500; color:var(--text-3);
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.st-person-chip{
+  display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 8px 0 10px; margin-left:2px;
+  border:1px solid #cfd8e3; border-radius:7px; background:#eef2f7; color:#334155;
+  font-family:inherit; font-size:11.5px; font-weight:600; letter-spacing:-.1px; cursor:pointer;
+  transition:background .15s;
+}
+.st-person-chip:hover{background:#e3e9f1;}
+.st-person-chip .ic{width:12px; height:12px; color:#64748b;}
+.st-table{width:100%; border-collapse:collapse;}
+.st-table thead{background:#f8fafc;}
+.st-table th{
+  padding:10px 16px; font-size:10.5px; font-weight:600; letter-spacing:.02em; text-transform:none;
+  color:#8492a6; border-bottom:1px solid var(--border); white-space:nowrap;
+}
+.st-table td{padding:11px 16px; font-size:13px; font-weight:500; color:var(--text); border-bottom:1px solid var(--border);}
+.st-table tbody tr:last-child td{border-bottom:none;}
+.st-num{text-align:right; font-variant-numeric:tabular-nums; color:#334155;}
+.st-total{text-align:right; font-variant-numeric:tabular-nums; font-weight:600; color:#0f172a;}
+.st-rank-row{cursor:pointer;}
+.st-rank-row:hover td{background:#fbfcfe;}
+.st-rank-row.sel td{background:#f1f5fa;}
+.st-rank-row.sel td:first-child{box-shadow:inset 3px 0 0 #94a3b8;}
+.st-rank-row:focus-visible{outline:2px solid var(--cobalt); outline-offset:-2px;}
+.st-rank{
+  display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:22px; padding:0 6px;
+  border-radius:6px; border:1px solid transparent; font-size:11.5px; font-weight:600; color:#7b8798;
+  font-variant-numeric:tabular-nums;
+}
+.st-rank.r1,.st-rank.r2,.st-rank.r3{background:#f1f5f9; border-color:#cfd8e3; color:#334155;}
+.st-rank.r1{background:#e9eef5; border-color:#c3cfdd; color:#0f172a;}
+.st-name{font-weight:500; color:#0f172a; white-space:nowrap;}
+.st-bar-td{width:34%; padding-right:18px;}
+.st-bar-track{width:100%; height:7px; background:#eef2f7; border-radius:999px; overflow:hidden;}
+.st-bar-fill{height:100%; border-radius:999px; transition:width .25s ease;}
+.st-bar-fill.is-missed{background:#c991a0;}
+.st-bar-fill.is-leave{background:#94a7bf;}
+.st-rank-row.top1 .st-bar-fill.is-missed{background:#b2768a;}
+.st-rank-row.top1 .st-bar-fill.is-leave{background:#7d93ae;}
+.st-empty{padding:40px 20px; text-align:center; color:var(--text-3); font-size:13px; font-weight:500;}
+.st-d-date{white-space:nowrap; font-variant-numeric:tabular-nums; color:#334155;}
+.st-d-days{
+  margin-left:7px; padding:1px 5px; border:1px solid #e2e8f0; border-radius:5px; background:#f1f5f9;
+  font-size:10.5px; font-weight:600; color:#8a97a8; vertical-align:1px;
+}
+.st-d-content{color:#334155; white-space:pre-wrap; word-break:break-word;}
+.st-muted{color:#b6c0cd;}
+@media (max-width:1120px){
+  .st-kpis.cols-5{grid-template-columns:repeat(5,1fr); gap:10px;}
+  .st-kpi{padding:12px 13px;}
+  .st-kpi-num{font-size:22px;}
+}
+@media (max-width:900px){
+  .st-kpis, .st-kpis.cols-5{grid-template-columns:repeat(2,1fr); gap:10px;}
+  .st-search{margin-left:0;}
+}
+@media (max-width:760px){
+  .st-search{flex:1 1 160px; max-width:none;}
+}
+@media (max-width:640px){
+  .st-filter{padding:12px;}
+  .st-seg{width:100%;}
+  .st-seg-btn{flex:1; padding:0 10px;}
+  .st-pills{width:100%; gap:5px;}
+  .st-search{flex:1 1 100%; max-width:100%;}
+  .st-export{width:100%;}
+  .st-month-wrap{flex:1 1 100%;}
+  .st-select{width:100%; height:34px; font-size:12.5px;}
+  .st-range-note{margin-left:0; width:100%;}
+  .st-card-hd{padding:12px 13px; flex-wrap:wrap; gap:6px 10px;}
+  .st-kpi{padding:12px 13px;}
+  .st-kpi-num{font-size:21px;}
+  .st-table th, .st-table td{padding:9px 12px;}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
 }
@@ -785,6 +944,8 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
   <symbol id="i-graduation" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5"/></symbol>
   <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 3-4 3 3 4-6"/></symbol>
+  <symbol id="i-chart-bar" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6.5 20v-6"/><path d="M12 20V5"/><path d="M17.5 20v-9"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M13 6v2M13 11v2M13 16v2"/></symbol>
   <symbol id="i-user-x" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 4 4M21 8l-4 4"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.7 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.7a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.3 9v.06A1.7 1.7 0 0 0 20.86 10H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></symbol>
@@ -835,6 +996,10 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
       <span class="nav-icon"><svg class="ic"><use href="#i-megaphone"></use></svg></span>
       <span class="nav-txt">중요전달 사항</span>
       <span class="nav-badge" id="badge-notice">0</span>
+    </button>
+    <button class="nav-btn" id="stats-nav-btn" data-page="stats" onclick="switchPage('stats')" style="display:none;">
+      <span class="nav-icon"><svg class="ic"><use href="#i-chart-bar"></use></svg></span>
+      <span class="nav-txt">근태 통계</span>
     </button>
   </nav>
 
@@ -1220,6 +1385,91 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
       <div class="tbl-empty" id="notice-empty" style="display:none;">등록된 전달사항이 없습니다</div>
     </section>
 
+    <!-- ═══ 근태 통계 (시크릿: 로고 3회 클릭 + 날짜 비밀번호) ═══ -->
+    <section class="page" id="page-stats">
+
+      <div class="st-filter">
+        <div class="st-row st-row-1">
+          <div class="st-seg" role="tablist" aria-label="통계 구분">
+            <button type="button" class="st-seg-btn active" id="st-tab-missed" data-mode="missed" onclick="setStatsMode('missed')">미기찰</button>
+            <button type="button" class="st-seg-btn" id="st-tab-leave" data-mode="leave" onclick="setStatsMode('leave')">연차/반차</button>
+          </div>
+          <div class="st-pills" id="st-subpills" role="group" aria-label="세부 유형"></div>
+          <div class="search-box st-search">
+            <svg class="ic"><use href="#i-search"></use></svg>
+            <input type="text" class="tbl-search" id="st-search" placeholder="이름 검색" autocomplete="off" oninput="onStatsFilterChange()">
+          </div>
+          <button type="button" class="btn-excel btn-sm st-export" id="st-export" onclick="exportStatsExcel()">
+            <svg class="ic"><use href="#i-download"></use></svg> 엑셀 저장
+          </button>
+        </div>
+        <div class="st-row st-row-2">
+          <div class="st-presets" id="st-presets" role="group" aria-label="기간 빠른 선택">
+            <button type="button" class="st-pill st-preset active" data-preset="all" onclick="setStatsRange('all')">전체</button>
+            <button type="button" class="st-pill st-preset" data-preset="year" onclick="setStatsRange('year')">올해</button>
+            <button type="button" class="st-pill st-preset" data-preset="month" onclick="setStatsRange('month')">이번 달</button>
+            <button type="button" class="st-pill st-preset" data-preset="custom" onclick="setStatsRange('custom')">직접 선택</button>
+          </div>
+          <div class="st-custom" id="st-custom" style="display:none;">
+            <input type="date" class="st-date" id="st-from" aria-label="시작일" onchange="onStatsCustomDate()">
+            <span class="st-tilde">~</span>
+            <input type="date" class="st-date" id="st-to" aria-label="종료일" onchange="onStatsCustomDate()">
+          </div>
+          <div class="select-wrap st-month-wrap">
+            <select class="f-select st-select" id="st-month" aria-label="연·월 빠른 선택" onchange="onStatsMonthPick()"></select>
+          </div>
+          <span class="st-range-note" id="st-range-note"></span>
+        </div>
+      </div>
+
+      <div class="st-kpis" id="st-kpis"></div>
+
+      <div class="st-card">
+        <div class="st-card-hd">
+          <div class="st-card-title">
+            <svg class="ic"><use href="#i-chart-bar"></use></svg>
+            <span id="st-rank-title">미기찰 순위</span>
+          </div>
+          <div class="st-card-note" id="st-rank-note"></div>
+        </div>
+        <div class="tbl-scroll">
+          <table class="st-table" id="st-rank-table">
+            <thead id="st-rank-head"></thead>
+            <tbody id="st-rank-body"></tbody>
+          </table>
+        </div>
+        <div class="st-empty" id="st-rank-empty" style="display:none;">조건에 맞는 기록이 없습니다</div>
+      </div>
+
+      <div class="st-card">
+        <div class="st-card-hd">
+          <div class="st-card-title">
+            <svg class="ic"><use href="#i-clock"></use></svg>
+            <span>상세 내역</span>
+            <button type="button" class="st-person-chip" id="st-person-chip" style="display:none;" onclick="clearStatsPerson()" title="클릭하면 사람 필터를 해제합니다">
+              <span id="st-person-chip-txt"></span>
+              <svg class="ic"><use href="#i-x"></use></svg>
+            </button>
+          </div>
+          <div class="st-card-note" id="st-detail-note"></div>
+        </div>
+        <div class="tbl-scroll">
+          <table class="st-table st-detail" id="st-detail-table">
+            <thead>
+              <tr>
+                <th style="width:220px;">날짜</th>
+                <th style="width:170px;">이름</th>
+                <th style="width:120px;">유형</th>
+                <th>내용</th>
+              </tr>
+            </thead>
+            <tbody id="st-detail-body"></tbody>
+          </table>
+        </div>
+        <div class="st-empty" id="st-detail-empty" style="display:none;">표시할 상세 내역이 없습니다</div>
+      </div>
+    </section>
+
   </div>
 </div>
 
@@ -1517,7 +1767,7 @@ function getTodayKR(){
   return new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Seoul'}).format(new Date());
 }
 
-// 로고 3번 클릭으로 중요전달사항 메뉴 토글
+// 로고 3번 클릭으로 숨긴 메뉴(중요전달사항 · 근태 통계) 토글
 function handleLogoClick() {
   logoClickCount++;
   
@@ -1525,16 +1775,20 @@ function handleLogoClick() {
     logoClickCount = 0;
     
     if(noticeMenuVisible) {
-      // 메뉴가 보이는 상태 -> 숨기기
+      // 메뉴가 보이는 상태 -> 숨기기 (중요전달사항 · 근태 통계 둘 다)
       document.getElementById('notice-nav-btn').style.display = 'none';
+      document.getElementById('stats-nav-btn').style.display = 'none';
       noticeMenuVisible = false;
-      showToast('중요전달 사항 메뉴가 숨겨졌습니다', 'ok');
+      // 숨긴 메뉴 화면에 있었다면 달력으로 복귀
+      if(currentPage === 'notice' || currentPage === 'stats') switchPage('calendar');
+      showToast('중요전달 사항 · 근태 통계 메뉴가 숨겨졌습니다', 'ok');
     } else {
       // 메뉴가 숨겨진 상태 -> 비번 입력 후 표시
       pwCallback = () => {
         document.getElementById('notice-nav-btn').style.display = 'flex';
+        document.getElementById('stats-nav-btn').style.display = 'flex';
         noticeMenuVisible = true;
-        showToast('중요전달 사항 메뉴가 표시되었습니다', 'ok');
+        showToast('중요전달 사항 · 근태 통계 메뉴가 표시되었습니다', 'ok');
       };
       document.getElementById('pwInput').value = '';
       document.getElementById('pwModal').style.display = 'flex';
@@ -1556,12 +1810,13 @@ function switchPage(page){
   const btn = document.querySelector(`.nav-btn[onclick*="'${page}'"]`);
   if(btn) btn.classList.add('active');
   
-  document.getElementById(page).classList.add('active');
+  const pageEl = document.getElementById(page) || document.getElementById('page-' + page);
+  if(pageEl) pageEl.classList.add('active');
   currentPage = page;
   
-  const titles = {attendance:'개인 근태 등록', schedule:'일정 등록', calendar:'근태/일정 현황 달력', trouble:'TROUBLE 내역취합', notice:'중요전달 사항'};
+  const titles = {attendance:'개인 근태 등록', schedule:'일정 등록', calendar:'근태/일정 현황 달력', trouble:'TROUBLE 내역취합', notice:'중요전달 사항', stats:'근태 통계'};
   
-  const subtitles = {attendance:'팀원의 근무 현황을 기록하고 관리합니다', schedule:'주요 일정과 미팅을 등록합니다', calendar:'월별 근태·일정을 한눈에 확인합니다', trouble:'설비·조액·공정 트러블과 조치 사항을 기록합니다', notice:'팀원에게 전달할 중요 사항을 등록·관리합니다'};
+  const subtitles = {attendance:'팀원의 근무 현황을 기록하고 관리합니다', schedule:'주요 일정과 미팅을 등록합니다', calendar:'월별 근태·일정을 한눈에 확인합니다', trouble:'설비·조액·공정 트러블과 조치 사항을 기록합니다', notice:'팀원에게 전달할 중요 사항을 등록·관리합니다', stats:'미기찰·연차/반차 현황을 이름별로 집계합니다'};
   
   const crumbEl = document.getElementById('pageCrumb');
   
@@ -1578,6 +1833,8 @@ function switchPage(page){
     applyTROUBLEFilters();
   } else if(page==='notice'){
     renderNoticeTable(noticeData);
+  } else if(page==='stats'){
+    renderStatsPage();
   }
   loadData();
 }
@@ -2322,6 +2579,8 @@ function loadData(){
     applyTROUBLEFilters();
   } else if(currentPage==='notice'){
     renderNoticeTable(noticeData);
+  } else if(currentPage==='stats'){
+    renderStatsPage();
   }
 }
 
@@ -2849,8 +3108,538 @@ function deleteNotice(id){
   });
 }
 
+// ════ v12: 시크릿 근태 통계 (미기찰 · 연차/반차) ════
+// attData를 읽기 전용으로 집계만 한다 (Firebase 쓰기 없음)
+const STATS_LEAVE_TYPES = ['연차', '오전반차', '오후반차', '시간차'];
+const STATS_SUBS = {
+  missed: ['전체', '출근미기찰', '퇴근미기찰'],
+  leave:  ['전체', '연차', '오전반차', '오후반차', '시간차']
+};
+let statsState = {
+  mode: 'missed',   // 'missed' | 'leave'
+  sub: '전체',
+  preset: 'all',    // 'all' | 'year' | 'month' | 'custom'
+  from: '',
+  to: '',
+  month: '',        // 연·월 빠른 선택 표시용 'YYYY-MM'
+  search: '',
+  person: null      // 선택한 사람의 정규화 이름 키
+};
+
+function statsEsc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function statsCleanName(name){ return String(name == null ? '' : name).trim().replace(/\s+/g, ' '); }
+// v13: 이름 뒤에 붙은 직급·호칭 접미사 (긴 것부터 검사해 '반장님' 같은 겹침 접미사를 먼저 벗긴다)
+const STATS_TITLE_SUFFIXES = [
+  '반장님', '조장님', '팀장님', '과장님', '부장님', '차장님', '대리님', '주임님', '선임님', '사원님',
+  '기사님', '소장님', '실장님', '수석님', '책임님', '매니저',
+  '반장', '조장', '팀장', '부장', '차장', '과장', '대리', '주임', '선임', '사원', '기사', '기장', '기정',
+  '수석', '책임', '실장', '소장', '상무', '전무', '이사', '프로', '님'
+];
+// 직급·공백을 뗀 순수 이름. '이영준 선임' / '이영준선임' / '이영준' → '이영준'
+// 이름 부분이 2글자 미만으로 남으면 자르지 않는다 (예: '김반장님' → '김' 이 되지 않음)
+function normalizeStatsName(raw){
+  let s = String(raw == null ? '' : raw).trim().replace(/\s+/g, '');
+  let stripped = true;
+  while(stripped && s){
+    stripped = false;
+    for(const suf of STATS_TITLE_SUFFIXES){
+      if(s.length - suf.length >= 2 && s.endsWith(suf)){
+        s = s.slice(0, s.length - suf.length);
+        stripped = true;
+        break;
+      }
+    }
+  }
+  return s;
+}
+// v13: 묶음 키와 표시 이름 모두 직급을 뗀 순수 이름을 쓴다 (저장된 Firebase 원문은 그대로)
+function statsNameKey(name){ return normalizeStatsName(name) || '(이름 없음)'; }
+function statsDisplayName(name){ return normalizeStatsName(name) || '(이름 없음)'; }
+// 상세 내역에 원문 이름을 title 로 함께 보여줄지 판단 (정리한 표기와 다를 때만)
+function statsRawNameTitle(raw){
+  const rawTrim = statsCleanName(raw);
+  const clean = statsDisplayName(raw);
+  return (rawTrim && rawTrim !== clean) ? ` title="원문: ${statsEsc(rawTrim)}"` : '';
+}
+
+function statsParseISO(iso){
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(iso == null ? '' : iso).trim());
+  if(!m) return null;
+  return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+function statsIsoPad(iso){
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(iso == null ? '' : iso).trim());
+  if(!m) return '';
+  return `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`;
+}
+function statsRecStart(r){
+  return statsIsoPad(r && (r.startDate || r.date));
+}
+function statsRecEnd(r){
+  if(!r) return '';
+  return statsIsoPad(r.endDate) || statsRecStart(r);
+}
+function statsTypeInMode(type, mode){
+  const t = String(type == null ? '' : type);
+  if(mode === 'missed') return t.includes('미기찰');
+  return STATS_LEAVE_TYPES.includes(t) || t.includes('반차');
+}
+function statsLeaveDays(r){
+  const t = String((r && r.type) || '');
+  if(t === '연차'){
+    const a = statsParseISO(statsRecStart(r));
+    const b = statsParseISO(statsRecEnd(r));
+    if(a == null) return 0;
+    if(b == null) return 1;
+    const n = Math.round((b - a) / 86400000) + 1;
+    return n > 0 ? n : 1;
+  }
+  if(t.includes('반차')) return 0.5;
+  return 0; // 시간차는 일수 환산에서 제외
+}
+function statsFmtDays(n){
+  const v = Math.round((Number(n) || 0) * 10) / 10;
+  return Number.isInteger(v) ? String(v) : v.toFixed(1);
+}
+function statsMonthRange(ym){
+  const m = /^(\d{4})-(\d{2})$/.exec(String(ym == null ? '' : ym));
+  if(!m) return null;
+  const last = new Date(Date.UTC(Number(m[1]), Number(m[2]), 0)).getUTCDate();
+  return { from: `${ym}-01`, to: `${ym}-${String(last).padStart(2, '0')}` };
+}
+function statsResolveRange(){
+  const today = getTodayKR(); // KST YYYY-MM-DD
+  const y = today.slice(0, 4), m = today.slice(5, 7);
+  if(statsState.preset === 'year') return { from: `${y}-01-01`, to: `${y}-12-31` };
+  if(statsState.preset === 'month'){
+    const r = statsMonthRange(`${y}-${m}`);
+    return r || { from: '', to: '' };
+  }
+  if(statsState.preset === 'custom') return { from: statsState.from || '', to: statsState.to || '' };
+  return { from: '', to: '' };
+}
+// v13: 이전에는 표기 중 최빈값을 골랐지만, 이제는 직급을 뗀 순수 이름 하나만 표시한다
+function statsPickLabel(labels){
+  const keys = Object.keys(labels || {});
+  return keys.length ? normalizeStatsName(keys[0]) || '(이름 없음)' : '(이름 없음)';
+}
+function statsMonthOptions(){
+  const set = new Set();
+  set.add(getTodayKR().slice(0, 7));
+  (attData || []).forEach(r => {
+    if(!r || !statsTypeInMode(r.type, statsState.mode)) return;
+    const s = statsRecStart(r); if(s) set.add(s.slice(0, 7));
+    const e = statsRecEnd(r); if(e) set.add(e.slice(0, 7));
+  });
+  return [...set].sort().reverse(); // 최신 월이 위
+}
+
+function computeStatsData(){
+  const mode = statsState.mode;
+  const range = statsResolveRange();
+  const qRaw = String(statsState.search || '').replace(/\s+/g, '').toLowerCase();
+  const qNorm = normalizeStatsName(statsState.search).toLowerCase();
+  const sub = statsState.sub;
+  const records = (attData || []).filter(r => {
+    if(!r || !statsTypeInMode(r.type, mode)) return false;
+    if(sub !== '전체' && String(r.type || '') !== sub) return false;
+    const s = statsRecStart(r), e = statsRecEnd(r) || s;
+    if((range.from || range.to) && !s) return false;
+    if(range.from && e < range.from) return false;
+    if(range.to && s > range.to) return false;
+    if(qRaw){
+      // v13: 정리한 이름('이영준')과 원문('이영준 선임'·'이영준선임') 어느 쪽으로 검색해도 매칭
+      // 검색어도 직급을 뗀 이름으로 바꿔 비교한다 ('정헌용 주임' → '정헌용' → 이름만 쓴 기록까지 포함)
+      const norm = statsNameKey(r.name).toLowerCase();
+      const rawNoSpace = String(r.name == null ? '' : r.name).replace(/\s+/g, '').toLowerCase();
+      if(!(qNorm && norm.includes(qNorm)) && !rawNoSpace.includes(qRaw)) return false;
+    }
+    return true;
+  });
+
+  // 상세 내역: 날짜 내림차순 (같은 날짜면 종료일·등록순)
+  const detailAll = [...records].sort((a, b) => {
+    const sa = statsRecStart(a), sb = statsRecStart(b);
+    if(sa !== sb) return sb.localeCompare(sa);
+    const ea = statsRecEnd(a), eb = statsRecEnd(b);
+    if(ea !== eb) return eb.localeCompare(ea);
+    return (Number(b.id) || 0) - (Number(a.id) || 0);
+  });
+
+  const map = new Map();
+  records.forEach(r => {
+    const key = statsNameKey(r.name);
+    let g = map.get(key);
+    if(!g){
+      g = { key, labels: {}, total: 0, attStart: 0, attEnd: 0,
+            annual: 0, annualDays: 0, halfAm: 0, halfPm: 0, half: 0, time: 0, days: 0 };
+      map.set(key, g);
+    }
+    const clean = statsDisplayName(r.name);
+    g.labels[clean] = (g.labels[clean] || 0) + 1;
+    g.total++;
+    const t = String(r.type || '');
+    if(t === '출근미기찰') g.attStart++;
+    else if(t === '퇴근미기찰') g.attEnd++;
+    else if(t === '연차'){ g.annual++; g.annualDays += statsLeaveDays(r); }
+    else if(t === '오전반차'){ g.halfAm++; g.half++; }
+    else if(t === '오후반차'){ g.halfPm++; g.half++; }
+    else if(t === '시간차'){ g.time++; }
+    else if(t.includes('반차')){ g.half++; }
+    g.days = Math.round((g.annualDays + g.half * 0.5) * 10) / 10;
+  });
+
+  // v13: 묶음 키가 곧 직급·공백을 뗀 표시 이름이다 ('정헌용 주임'/'정헌용' → '정헌용', '이영준 선임'/'이영준선임'/'이영준' → '이영준')
+  const rows = [...map.values()].map(g => ({ ...g, label: g.key }));
+  if(mode === 'missed'){
+    rows.sort((a, b) => (b.total - a.total) || a.label.localeCompare(b.label, 'ko'));
+  } else {
+    rows.sort((a, b) => (b.total - a.total) || (b.days - a.days) || a.label.localeCompare(b.label, 'ko'));
+  }
+  // 동점은 같은 순위 (1, 2, 2, 4)
+  let prevMetric = null, prevRank = 0;
+  rows.forEach((g, i) => {
+    if(prevMetric !== null && g.total === prevMetric) g.rank = prevRank;
+    else { g.rank = i + 1; prevRank = g.rank; prevMetric = g.total; }
+  });
+
+  const totalDays = Math.round(rows.reduce((s, g) => s + g.days, 0) * 10) / 10;
+  const detail = statsState.person
+    ? detailAll.filter(r => statsNameKey(r.name) === statsState.person)
+    : detailAll;
+  return { mode, range, records, rows, detailAll, detail, totalDays };
+}
+
+function statsKpiHtml(label, numHtml, subHtml){
+  return `<div class="st-kpi">
+    <div class="st-kpi-label">${label}</div>
+    <div class="st-kpi-num">${numHtml}</div>
+    <div class="st-kpi-sub">${subHtml || '&nbsp;'}</div>
+  </div>`;
+}
+
+function renderStatsKpis(st){
+  const kpis = document.getElementById('st-kpis');
+  if(!kpis) return;
+  if(st.mode === 'missed'){
+    const total = st.records.length;
+    const attStart = st.records.filter(r => r.type === '출근미기찰').length;
+    const attEnd = st.records.filter(r => r.type === '퇴근미기찰').length;
+    const top = st.rows[0];
+    const tie = top ? st.rows.filter(r => r.total === top.total).length : 0;
+    const pct = n => total ? Math.round(n / total * 100) + '%' : '—';
+    kpis.className = 'st-kpis';
+    kpis.innerHTML = [
+      statsKpiHtml('총 미기찰', `${total}<span class="st-kpi-unit">건</span>`, `대상 인원 ${st.rows.length}명`),
+      statsKpiHtml('출근미기찰', `${attStart}<span class="st-kpi-unit">건</span>`, `전체의 ${pct(attStart)}`),
+      statsKpiHtml('퇴근미기찰', `${attEnd}<span class="st-kpi-unit">건</span>`, `전체의 ${pct(attEnd)}`),
+      statsKpiHtml('최다 미기찰',
+        top ? `<span class="st-kpi-name">${statsEsc(top.label)}</span>` : '—',
+        top ? `${top.total}건${tie > 1 ? ` · 공동 ${tie}명` : ''}` : '기록 없음')
+    ].join('');
+  } else {
+    const recs = st.records;
+    const annual = recs.filter(r => r.type === '연차').length;
+    const half = recs.filter(r => String(r.type || '').includes('반차')).length;
+    const halfAm = recs.filter(r => r.type === '오전반차').length;
+    const halfPm = recs.filter(r => r.type === '오후반차').length;
+    const time = recs.filter(r => r.type === '시간차').length;
+    const annualDays = Math.round(recs.reduce((s, r) => s + (r.type === '연차' ? statsLeaveDays(r) : 0), 0) * 10) / 10;
+    const top = st.rows[0];
+    const tie = top ? st.rows.filter(r => r.total === top.total).length : 0;
+    kpis.className = 'st-kpis cols-5';
+    kpis.innerHTML = [
+      statsKpiHtml('총 사용', `${recs.length}<span class="st-kpi-unit">건</span>`, `예상 ${statsFmtDays(st.totalDays)}일 · 대상 ${st.rows.length}명`),
+      statsKpiHtml('연차', `${annual}<span class="st-kpi-unit">건</span>`, `${statsFmtDays(annualDays)}일`),
+      statsKpiHtml('반차', `${half}<span class="st-kpi-unit">건</span>`, `오전 ${halfAm} · 오후 ${halfPm}`),
+      statsKpiHtml('시간차', `${time}<span class="st-kpi-unit">건</span>`, '일수 환산 제외'),
+      statsKpiHtml('최다 사용',
+        top ? `<span class="st-kpi-name">${statsEsc(top.label)}</span>` : '—',
+        top ? `${top.total}건 · ${statsFmtDays(top.days)}일${tie > 1 ? ` · 공동 ${tie}명` : ''}` : '기록 없음')
+    ].join('');
+  }
+}
+
+function renderStatsRanking(st){
+  const head = document.getElementById('st-rank-head');
+  const body = document.getElementById('st-rank-body');
+  const table = document.getElementById('st-rank-table');
+  const empty = document.getElementById('st-rank-empty');
+  const title = document.getElementById('st-rank-title');
+  const note = document.getElementById('st-rank-note');
+  if(!head || !body) return;
+  const isMissed = st.mode === 'missed';
+  title.textContent = isMissed ? '미기찰 순위' : '연차/반차 순위';
+  note.textContent = isMissed
+    ? `총 ${st.records.length}건 · ${st.rows.length}명`
+    : `총 ${st.records.length}건 · ${st.rows.length}명 · 예상 ${statsFmtDays(st.totalDays)}일 (반차 0.5일, 시간차 제외)`;
+  head.innerHTML = isMissed
+    ? `<tr>
+        <th style="width:74px;">순위</th>
+        <th>이름</th>
+        <th style="width:120px; text-align:right;">출근미기찰</th>
+        <th style="width:120px; text-align:right;">퇴근미기찰</th>
+        <th style="width:84px; text-align:right;">합계</th>
+        <th style="width:34%;">분포</th>
+      </tr>`
+    : `<tr>
+        <th style="width:74px;">순위</th>
+        <th>이름</th>
+        <th style="width:74px; text-align:right;">연차</th>
+        <th style="width:74px; text-align:right;">반차</th>
+        <th style="width:80px; text-align:right;">시간차</th>
+        <th style="width:92px; text-align:right;">합계(건)</th>
+        <th style="width:96px; text-align:right;">예상 일수</th>
+        <th style="width:24%;">분포</th>
+      </tr>`;
+  if(!st.rows.length){
+    body.innerHTML = '';
+    table.style.display = 'none';
+    empty.style.display = 'block';
+    return;
+  }
+  table.style.display = '';
+  empty.style.display = 'none';
+  const maxVal = Math.max(...st.rows.map(g => g.total), 1);
+  body.innerHTML = st.rows.map(g => {
+    const pct = Math.max(0, Math.round(g.total / maxVal * 1000) / 10);
+    const sel = statsState.person === g.key ? ' sel' : '';
+    const top1 = g.rank === 1 ? ' top1' : '';
+    const cls = `st-rank${g.rank <= 3 ? ' r' + g.rank : ''}`;
+    const barCls = `st-bar-fill ${isMissed ? 'is-missed' : 'is-leave'}`;
+    const cells = isMissed
+      ? `<td class="st-num">${g.attStart}</td>
+         <td class="st-num">${g.attEnd}</td>
+         <td class="st-total">${g.total}</td>`
+      : `<td class="st-num">${g.annual}</td>
+         <td class="st-num">${g.half}</td>
+         <td class="st-num">${g.time}</td>
+         <td class="st-total">${g.total}</td>
+         <td class="st-num">${statsFmtDays(g.days)}일</td>`;
+    return `<tr class="st-rank-row${sel}${top1}" data-key="${statsEsc(g.key)}" tabindex="0" title="클릭하면 아래 상세 내역을 이 사람만 표시합니다"
+        onclick="toggleStatsPerson(this.dataset.key)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleStatsPerson(this.dataset.key);}">
+      <td><span class="${cls}">${g.rank}</span></td>
+      <td class="st-name">${statsEsc(g.label)}</td>
+      ${cells}
+      <td class="st-bar-td"><div class="st-bar-track"><div class="${barCls}" style="width:${pct}%"></div></div></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderStatsDetail(st){
+  const body = document.getElementById('st-detail-body');
+  const table = document.getElementById('st-detail-table');
+  const empty = document.getElementById('st-detail-empty');
+  const note = document.getElementById('st-detail-note');
+  const chip = document.getElementById('st-person-chip');
+  const chipTxt = document.getElementById('st-person-chip-txt');
+  if(!body) return;
+  if(statsState.person){
+    const row = st.rows.find(r => r.key === statsState.person);
+    chip.style.display = 'inline-flex';
+    chipTxt.textContent = row ? row.label : statsState.person;
+  } else {
+    chip.style.display = 'none';
+  }
+  note.textContent = `${st.detail.length}건`;
+  if(!st.detail.length){
+    body.innerHTML = '';
+    table.style.display = 'none';
+    empty.style.display = 'block';
+    return;
+  }
+  table.style.display = '';
+  empty.style.display = 'none';
+  const isLeave = st.mode === 'leave';
+  body.innerHTML = st.detail.map(r => {
+    const s = statsRecStart(r), e = statsRecEnd(r) || s;
+    const type = String(r.type || '');
+    const rangeTxt = (e && e !== s) ? `${s} ~ ${e}` : (s || '—');
+    const days = isLeave ? statsLeaveDays(r) : 0;
+    const daysNote = isLeave && days > 0 ? `<span class="st-d-days">${statsFmtDays(days)}일</span>` : '';
+    const content = String(r.content == null ? '' : r.content).trim();
+    return `<tr class="st-detail-row">
+      <td class="st-d-date"><span class="st-d-range">${statsEsc(rangeTxt)}</span>${daysNote}</td>
+      <td class="st-d-name"${statsRawNameTitle(r.name)}>${statsEsc(statsDisplayName(r.name))}</td>
+      <td><span class="badge ${ATT_TYPE_BADGE[type] || 'ba'}">${statsEsc(type || '—')}</span></td>
+      <td class="st-d-content">${content ? statsEsc(content) : '<span class="st-muted">—</span>'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderStatsMonthSelect(){
+  const sel = document.getElementById('st-month');
+  if(!sel) return;
+  const months = statsMonthOptions();
+  sel.innerHTML = '<option value="">연·월 선택</option>' + months.map(ym => {
+    const p = ym.split('-');
+    return `<option value="${ym}">${p[0]}년 ${Number(p[1])}월</option>`;
+  }).join('');
+  sel.value = statsState.month && months.includes(statsState.month) ? statsState.month : '';
+}
+
+function renderStatsPage(){
+  const pageEl = document.getElementById('page-stats');
+  if(!pageEl) return;
+  // 탭 · 세부 필터 · 기간 버튼 상태
+  document.querySelectorAll('.st-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === statsState.mode));
+  const pills = document.getElementById('st-subpills');
+  if(pills){
+    const subs = STATS_SUBS[statsState.mode] || ['전체'];
+    pills.innerHTML = subs.map(sub =>
+      `<button type="button" class="st-pill st-sub${sub === statsState.sub ? ' active' : ''}" data-sub="${statsEsc(sub)}" onclick="setStatsSub(this.dataset.sub)">${statsEsc(sub)}</button>`
+    ).join('');
+  }
+  document.querySelectorAll('.st-preset').forEach(b => b.classList.toggle('active', b.dataset.preset === statsState.preset));
+  const custom = document.getElementById('st-custom');
+  if(custom) custom.style.display = statsState.preset === 'custom' ? 'inline-flex' : 'none';
+  const fromEl = document.getElementById('st-from'), toEl = document.getElementById('st-to');
+  if(fromEl && document.activeElement !== fromEl) fromEl.value = statsState.from || '';
+  if(toEl && document.activeElement !== toEl) toEl.value = statsState.to || '';
+  renderStatsMonthSelect();
+  const range = statsResolveRange();
+  const noteEl = document.getElementById('st-range-note');
+  if(noteEl){
+    noteEl.textContent = (range.from || range.to)
+      ? `적용 기간 ${range.from || '처음'} ~ ${range.to || '오늘'}`
+      : '적용 기간 전체';
+  }
+  const st = computeStatsData();
+  // 사람 필터가 현재 목록에 없으면 자동 해제
+  if(statsState.person && !st.rows.some(r => r.key === statsState.person)){
+    statsState.person = null;
+    st.detail = st.detailAll;
+  }
+  renderStatsKpis(st);
+  renderStatsRanking(st);
+  renderStatsDetail(st);
+}
+
+function setStatsMode(mode){
+  if(mode !== 'missed' && mode !== 'leave') return;
+  if(statsState.mode === mode) return;
+  statsState.mode = mode;
+  statsState.sub = '전체';
+  statsState.person = null;
+  renderStatsPage();
+}
+function setStatsSub(sub){
+  const allowed = STATS_SUBS[statsState.mode] || ['전체'];
+  statsState.sub = allowed.includes(sub) ? sub : '전체';
+  statsState.person = null;
+  renderStatsPage();
+}
+function setStatsRange(preset){
+  if(!['all', 'year', 'month', 'custom'].includes(preset)) return;
+  statsState.preset = preset;
+  if(preset === 'custom'){
+    if(!statsState.from || !statsState.to){
+      const today = getTodayKR();
+      const r = statsMonthRange(today.slice(0, 7));
+      statsState.from = statsState.from || (r ? r.from : '');
+      statsState.to = statsState.to || today;
+    }
+  } else {
+    statsState.month = '';
+    statsState.from = '';
+    statsState.to = '';
+  }
+  renderStatsPage();
+}
+function onStatsCustomDate(){
+  const fromEl = document.getElementById('st-from'), toEl = document.getElementById('st-to');
+  let from = fromEl ? fromEl.value : '', to = toEl ? toEl.value : '';
+  if(from && to && from > to){
+    const t = from; from = to; to = t;
+    if(fromEl) fromEl.value = from;
+    if(toEl) toEl.value = to;
+  }
+  statsState.preset = 'custom';
+  statsState.from = from;
+  statsState.to = to;
+  statsState.month = '';
+  renderStatsPage();
+}
+function onStatsMonthPick(){
+  const sel = document.getElementById('st-month');
+  const ym = sel ? sel.value : '';
+  if(!ym){ statsState.month = ''; renderStatsPage(); return; }
+  const r = statsMonthRange(ym);
+  if(!r) return;
+  statsState.preset = 'custom';
+  statsState.from = r.from;
+  statsState.to = r.to;
+  statsState.month = ym;
+  renderStatsPage();
+}
+function onStatsFilterChange(){
+  const el = document.getElementById('st-search');
+  statsState.search = el ? el.value : '';
+  renderStatsPage();
+}
+function toggleStatsPerson(key){
+  if(!key) return;
+  statsState.person = (statsState.person === key) ? null : key;
+  renderStatsPage();
+}
+function clearStatsPerson(){
+  statsState.person = null;
+  renderStatsPage();
+}
+
+function exportStatsExcel(){
+  const st = computeStatsData();
+  if(!st.records.length){
+    showToast('내보낼 통계 기록이 없습니다.', 'warn');
+    return;
+  }
+  const isMissed = st.mode === 'missed';
+  const wb = XLSX.utils.book_new();
+  const rankRows = st.rows.map(g => isMissed ? {
+    '순위': g.rank, '이름': g.label, '출근미기찰': g.attStart, '퇴근미기찰': g.attEnd, '합계': g.total
+  } : {
+    '순위': g.rank, '이름': g.label, '연차': g.annual, '반차': g.half, '시간차': g.time,
+    '합계(건)': g.total, '예상 일수': g.days
+  });
+  const wsRank = XLSX.utils.json_to_sheet(rankRows);
+  wsRank['!cols'] = isMissed
+    ? [{wch:7}, {wch:16}, {wch:12}, {wch:12}, {wch:9}]
+    : [{wch:7}, {wch:16}, {wch:8}, {wch:8}, {wch:8}, {wch:10}, {wch:10}];
+  XLSX.utils.book_append_sheet(wb, wsRank, '순위');
+
+  const detailRows = st.detailAll.map(r => {
+    const s = statsRecStart(r), e = statsRecEnd(r) || s;
+    return {
+      '날짜': (e && e !== s) ? `${s} ~ ${e}` : s,
+      '이름': statsDisplayName(r.name),
+      '유형': r.type || '',
+      '예상 일수': isMissed ? '' : statsLeaveDays(r),
+      '내용': r.content || '',
+      '원문 이름': (statsCleanName(r.name) && statsCleanName(r.name) !== statsDisplayName(r.name)) ? statsCleanName(r.name) : ''
+    };
+  });
+  const wsDetail = XLSX.utils.json_to_sheet(detailRows);
+  wsDetail['!cols'] = [{wch:24}, {wch:16}, {wch:12}, {wch:10}, {wch:40}, {wch:16}];
+  XLSX.utils.book_append_sheet(wb, wsDetail, '상세내역');
+
+  const range = st.range;
+  const today = getTodayKR().replace(/-/g, '');
+  const period = (range.from || range.to)
+    ? `${(range.from || '').replace(/-/g, '')}_${(range.to || '').replace(/-/g, '')}`
+    : '전체';
+  XLSX.writeFile(wb, `근태통계_${isMissed ? '미기찰' : '연차반차'}_${period}_${today}.xlsx`);
+  showToast('엑셀 파일이 저장되었습니다', 'ok');
+}
+
 // 첫 화면(근태/일정 현황 달력)을 데이터 로드 전에도 즉시 그려 빈 화면 깜빡임을 막는다
 renderUnifiedCalendar();
+// 시크릿 근태 통계 화면의 빈 골격도 데이터 로드 전에 미리 그려 둔다
+renderStatsPage();
 
 window.onload=async ()=>{
   const today = getTodayKR();
@@ -2873,9 +3662,10 @@ window.onload=async ()=>{
     showToast(`엑셀 데이터 ${added}건 로드됨`, 'ok');
   }
   
-  // 중요전달사항 메뉴 초기화 - 숨겨진 상태로 시작
+  // 중요전달사항 · 근태 통계 메뉴 초기화 - 숨겨진 상태로 시작
   noticeMenuVisible = false;
   document.getElementById('notice-nav-btn').style.display = 'none';
+  document.getElementById('stats-nav-btn').style.display = 'none';
 
   // 근무표 표시 토글 상태 반영
   applyShiftViewUI();
