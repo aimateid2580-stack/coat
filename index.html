@@ -368,12 +368,23 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
 /* v14: 날짜 칸 높이 98px → 118px (조금 더 여유있는 칸) */
 /* v15: 날짜 칸 바탕을 순수 흰색(#ffffff)으로 — 빈 칸(.other)도 흰색, 테두리(#e5ebf2)로만 구분 */
 .cal-cell{
-  min-height:118px; background:#ffffff; border:1px solid #cfd8e3; border-radius:10px;
-  padding:7px 8px 8px; overflow:hidden; transition:border-color .14s, box-shadow .14s, background .14s;
+  position:relative; min-height:118px; background:#ffffff; border:1px solid #cfd8e3; border-radius:10px;
+  padding:7px 8px 8px; overflow:hidden; cursor:pointer; transition:border-color .14s, box-shadow .14s, background .14s;
 }
 .cal-cell:hover{border-color:#b6c2d2; background:#fff; box-shadow:var(--sh-xs);}
 .cal-cell.today{border-color:var(--cobalt); background:linear-gradient(180deg,#eff4ff,#fff 72%); box-shadow:0 0 0 1px var(--cobalt);}
-.cal-cell.other{background:#ffffff; border-color:#e5ebf2; pointer-events:none;}
+.cal-cell.other{background:#ffffff; border-color:#e5ebf2; pointer-events:none; cursor:default;}
+/* v17: 달력 날짜 칸에 마우스를 올리면 오른쪽 아래에 조용한 + 표시(클릭은 칸 전체가 받음) */
+.cal-cell::after{
+  content:'+'; position:absolute; right:5px; bottom:5px; width:20px; height:20px;
+  display:flex; align-items:center; justify-content:center; border-radius:6px;
+  border:1px solid #cfd8e3; background:#ffffff; color:var(--cobalt);
+  font-size:14px; font-weight:600; line-height:1; opacity:0; pointer-events:none;
+  transition:opacity .14s, border-color .14s, background .14s;
+}
+@media (hover:hover){
+  .cal-cell:not(.other):hover::after{opacity:1; border-color:#bfd0f7; background:var(--cobalt-50);}
+}
 .cell-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:3px 4px; margin-bottom:5px; min-height:22px;}
 .cell-num{font-size:12px; font-weight:500; color:var(--text-2); font-variant-numeric:tabular-nums; line-height:1.2; letter-spacing:0;}
 .cell-num.sun{color:#e11d48; font-weight:600;}
@@ -418,7 +429,7 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
 .sh-dot{
   display:inline-flex; align-items:center; justify-content:center; height:13px; min-width:13px; padding:0 3.5px; border-radius:3px;
   border:1px solid transparent;
-  font-size:8.5px; font-weight:500; line-height:1; letter-spacing:0; flex-shrink:0; white-space:nowrap;
+  font-size:8.5px; font-weight:700; line-height:1; letter-spacing:0; flex-shrink:0; white-space:nowrap;
   color:#111111;
 }
 .sh-dot.tm-A{background:#dce6db; border-color:#b4c7b2; color:#111111;}
@@ -430,12 +441,12 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
 .sh-set{display:inline-flex; align-items:center; gap:3px; white-space:nowrap;}
 .sh-chip{
   display:inline-flex; align-items:center; gap:4px; height:16px; padding:0 3px 0 4px; border-radius:4px;
-  border:1px solid transparent; font-size:9px; font-weight:500; line-height:1; letter-spacing:0;
+  border:1px solid transparent; font-size:9px; font-weight:700; line-height:1; letter-spacing:0;
   white-space:nowrap; flex-shrink:0;
 }
-.sh-chip .sh-who{font-size:9px; font-weight:500; line-height:1; letter-spacing:0; color:#111111;}
+.sh-chip .sh-who{font-size:9px; font-weight:700; line-height:1; letter-spacing:0; color:#111111;}
 /* 주/야 접두: 동그라미 1px 테두리(9차) — 배경 투명, 주간=웜 스톤 / 야간=쿨 슬레이트. 평일 칩 안·주말 단독 칩 모두 같은 동그라미 */
-.sh-chip .sh-k{display:inline-flex; align-items:center; justify-content:center; width:12px; height:12px; margin-right:-1px; border-radius:50%; border:1px solid transparent; font-size:7.5px; font-weight:500; line-height:1; letter-spacing:0; flex-shrink:0;}
+.sh-chip .sh-k{display:inline-flex; align-items:center; justify-content:center; width:12px; height:12px; margin-right:-1px; border-radius:50%; border:1px solid transparent; font-size:7.5px; font-weight:700; line-height:1; letter-spacing:0; flex-shrink:0;}
 /* 바깥 칩은 배경 없이 테두리만(8차: 주간=웜 스톤 테두리 · 야간=쿨 슬레이트 테두리) · v10: 굵은 볼드 대신 500 + 진한 잉크 · v14: 글씨를 또렷한 검정(#111111)으로 */
 .sh-chip.sh-day{background:transparent; border-color:#d8d1c4; color:#111111;}
 .sh-chip.sh-night{background:transparent; border-color:#c8d2de; color:#111111;}
@@ -610,6 +621,38 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
 }
 .radio-row input[type="radio"]{width:16px; height:16px; accent-color:var(--cobalt); cursor:pointer;}
 
+/* ═══════════ v17: 달력 날짜 칸 → 근태 / 일정 직접 추가 모달 ═══════════ */
+.cal-add-box{width:560px;}
+.cal-add-hd{align-items:flex-start;}
+.cal-add-hd-main{display:flex; flex-direction:column; gap:4px; min-width:0;}
+.cal-add-title-row{display:flex; align-items:center; gap:8px;}
+.cal-add-date{font-size:12px; font-weight:600; color:#64748b; padding-left:25px; letter-spacing:0; font-variant-numeric:tabular-nums;}
+.cal-add-close{
+  margin-left:auto; flex-shrink:0; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center;
+  border-radius:9px; border:1px solid var(--border); background:var(--surface); color:var(--text-2);
+  font-family:inherit; font-size:18px; font-weight:500; line-height:1; cursor:pointer; transition:background .14s, color .14s, border-color .14s;
+}
+.cal-add-close:hover{background:var(--surface-2); color:var(--text); border-color:var(--border-2);}
+.cal-add-tabs{
+  display:flex; gap:3px; margin:16px 24px 0; padding:3px; background:#f1f5f9; border:1px solid var(--border); border-radius:999px;
+}
+.cal-add-tab{
+  flex:1; height:34px; border-radius:999px; border:1px solid transparent; background:transparent;
+  color:var(--text-2); font-family:inherit; font-size:12.5px; font-weight:600; letter-spacing:-.1px;
+  cursor:pointer; transition:background .14s, color .14s, border-color .14s;
+}
+.cal-add-tab:hover{color:var(--text);}
+.cal-add-tab.active{background:var(--surface); color:var(--cobalt-700); border-color:var(--border); font-weight:700; box-shadow:var(--sh-xs);}
+.cal-add-body{padding:16px 24px 0;}
+.cal-add-row{display:flex; gap:12px;}
+.cal-add-row .edit-field{flex:1; min-width:0;}
+.cal-add-pane .edit-field{margin-bottom:14px;}
+@media (max-width:640px){
+  .cal-add-row{flex-direction:column; gap:0;}
+  .cal-add-tabs{margin:14px 16px 0;}
+  .cal-add-body{padding:14px 16px 0;}
+}
+
 /* ═══════════ TOAST ═══════════ */
 #toast-wrap{
   position:fixed; top:18px; right:22px; z-index:99999;
@@ -732,7 +775,8 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
   .sh-chip{height:16px; padding:0; gap:3px; font-size:8.5px; letter-spacing:0;}
   .sh-chip .sh-who{font-size:8.5px;}
   .sh-chip .sh-k{width:11px; height:11px; font-size:7px;}
-  .sh-chip .sh-dot{height:12px; padding:0 2px; font-size:8px;}
+  /* v17: 근무표 서체를 볼드(700)로 바꾸며 넓어진 만큼 조 배지 좌우 여백만 1px로 다듬어 1440에서도 한 줄 여유 확보 */
+  .sh-chip .sh-dot{height:12px; padding:0 1px; font-size:8px;}
   .sh-chip.sh-only .sh-dot{height:13px; padding:0 3px; font-size:8px;}
 }
 /* 1700px 이상: 한 줄 그대로, 칩 글자만 10px로 키우고 날짜↔칩 10px · 주↔야 8px로 넉넉히 */
@@ -1037,37 +1081,7 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
     <!-- ═══ 개인 근태 등록 ═══ -->
     <section class="page" id="attendance">
 
-      <div class="stat-grid">
-        <div class="stat-card" data-tone="blue">
-          <div class="stat-icon"><svg class="ic"><use href="#i-clipboard-list"></use></svg></div>
-          <div class="stat-body">
-            <div class="stat-num" id="att-total">0</div>
-            <div class="stat-label">전체 기록</div>
-          </div>
-        </div>
-        <div class="stat-card" data-tone="rose">
-          <div class="stat-icon"><svg class="ic"><use href="#i-ticket"></use></svg></div>
-          <div class="stat-body">
-            <div class="stat-num" id="att-vacation">0</div>
-            <div class="stat-label">연차</div>
-          </div>
-        </div>
-        <div class="stat-card" data-tone="amber">
-          <div class="stat-icon"><svg class="ic"><use href="#i-clock"></use></svg></div>
-          <div class="stat-body">
-            <div class="stat-num" id="att-halfday">0</div>
-            <div class="stat-label">반차</div>
-          </div>
-        </div>
-        <div class="stat-card" data-tone="slate">
-          <div class="stat-icon"><svg class="ic"><use href="#i-user-x"></use></svg></div>
-          <div class="stat-body">
-            <div class="stat-num" id="att-cardmiss">0</div>
-            <div class="stat-label">카드미기찰</div>
-          </div>
-        </div>
-      </div>
-
+      <!-- v17: 상단 KPI 카드 4장(전체 기록·연차·반차·카드미기찰) 제거 — 사용자 요청으로 화면을 간결하게 -->
       <div class="form-panel">
         <div class="form-group" style="flex:1;min-width:120px;">
           <label>이름</label>
@@ -1135,37 +1149,7 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
     <!-- ═══ 일정 등록 ═══ -->
     <section class="page" id="schedule">
 
-      <div class="stat-grid">
-        <div class="stat-card" data-tone="blue">
-          <div class="stat-icon"><svg class="ic"><use href="#i-clipboard-list"></use></svg></div>
-          <div class="stat-body">
-            <div class="stat-num" id="sch-total">0</div>
-            <div class="stat-label">전체 일정</div>
-          </div>
-        </div>
-        <div class="stat-card" data-tone="rose">
-          <div class="stat-icon"><svg class="ic"><use href="#i-graduation"></use></svg></div>
-          <div class="stat-body">
-            <div class="stat-num" id="sch-edu">0</div>
-            <div class="stat-label">교육</div>
-          </div>
-        </div>
-        <div class="stat-card" data-tone="amber">
-          <div class="stat-icon"><svg class="ic"><use href="#i-message"></use></svg></div>
-          <div class="stat-body">
-            <div class="stat-num" id="sch-interview">0</div>
-            <div class="stat-label">면담</div>
-          </div>
-        </div>
-        <div class="stat-card" data-tone="slate">
-          <div class="stat-icon"><svg class="ic"><use href="#i-calendar"></use></svg></div>
-          <div class="stat-body">
-            <div class="stat-num" id="sch-schedule">0</div>
-            <div class="stat-label">일정</div>
-          </div>
-        </div>
-      </div>
-
+      <!-- v17: 상단 KPI 카드 4장(전체 일정·교육·면담·일정) 제거 — 사용자 요청으로 화면을 간결하게 -->
       <div class="form-panel">
         <div class="form-group" style="flex:1;min-width:120px;">
           <label>이름</label>
@@ -1254,6 +1238,9 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
             </div>
             <button class="btn-shift-toggle on" id="shift-toggle-btn" onclick="toggleShiftView()" aria-pressed="true" title="달력에 반장·조별 근무표(주·야·휴)를 표시합니다">
               <span class="sw"><i></i></span>근무표 표시
+            </button>
+            <button class="btn-primary btn-sm" id="cal-add-open-btn" onclick="openCalAddModal(getTodayKR())" style="margin-left:6px;" title="근태·일정을 직접 추가합니다 (날짜는 오늘로 채워짐)">
+              <svg class="ic"><use href="#i-plus"></use></svg> 추가
             </button>
             <button class="btn-excel btn-sm" onclick="exportAttSchExcel()" style="margin-left:6px;">
               <svg class="ic"><use href="#i-download"></use></svg> 엑셀 저장
@@ -1672,6 +1659,94 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
   </div>
 </div>
 
+<!-- ══════════ v17: 달력에서 직접 추가 — 근태 / 일정 추가 모달 ══════════ -->
+<div class="edit-modal-bg cal-add-bg" id="cal-add-modal" style="display:none;" onclick="if(event.target===this)closeCalAddModal()">
+  <div class="edit-modal-box cal-add-box" role="dialog" aria-modal="true" aria-labelledby="cal-add-title">
+    <div class="edit-modal-hd cal-add-hd">
+      <div class="cal-add-hd-main">
+        <div class="cal-add-title-row">
+          <svg class="ic"><use href="#i-calendar-check"></use></svg>
+          <div class="edit-modal-title" id="cal-add-title">근태 / 일정 추가</div>
+        </div>
+        <div class="cal-add-date" id="cal-add-date">—</div>
+      </div>
+      <button type="button" class="cal-add-close" onclick="closeCalAddModal()" aria-label="닫기">×</button>
+    </div>
+    <div class="cal-add-tabs" role="tablist" aria-label="추가할 항목 종류">
+      <button type="button" class="cal-add-tab active" id="cal-add-tab-att" role="tab" aria-selected="true" onclick="setCalAddTab('att')">근태 등록</button>
+      <button type="button" class="cal-add-tab" id="cal-add-tab-sch" role="tab" aria-selected="false" onclick="setCalAddTab('sch')">일정 등록</button>
+    </div>
+    <div class="edit-modal-body cal-add-body">
+      <!-- 근태 등록: 개인 근태 등록 폼과 같은 항목·옵션·검증·저장 경로 -->
+      <div class="cal-add-pane" id="cal-add-pane-att">
+        <div class="edit-field">
+          <label>이름</label>
+          <input type="text" class="edit-input" id="cal-att-name" placeholder="이름 입력">
+        </div>
+        <div class="cal-add-row">
+          <div class="edit-field">
+            <label>시작날짜</label>
+            <input type="date" class="edit-input" id="cal-att-start-date">
+          </div>
+          <div class="edit-field" id="cal-att-end-date-group" style="display:none;">
+            <label>종료날짜</label>
+            <input type="date" class="edit-input" id="cal-att-end-date">
+          </div>
+        </div>
+        <div class="edit-field">
+          <label>근태유형</label>
+          <div class="select-wrap">
+            <select class="edit-select" id="cal-att-type" onchange="toggleCalAttEndDate()">
+              <option value="">선택</option>
+              <option value="연차">연차</option>
+              <option value="오전반차">오전반차</option>
+              <option value="오후반차">오후반차</option>
+              <option value="시간차">시간차</option>
+              <option value="출근미기찰">출근미기찰</option>
+              <option value="퇴근미기찰">퇴근미기찰</option>
+            </select>
+          </div>
+        </div>
+        <div class="edit-field">
+          <label>내용</label>
+          <input type="text" class="edit-input" id="cal-att-content" placeholder="비고 입력">
+        </div>
+      </div>
+      <!-- 일정 등록: 일정 등록 폼과 같은 항목·옵션·검증·저장 경로 -->
+      <div class="cal-add-pane" id="cal-add-pane-sch" style="display:none;">
+        <div class="edit-field">
+          <label>이름</label>
+          <input type="text" class="edit-input" id="cal-sch-name" placeholder="대상자">
+        </div>
+        <div class="edit-field">
+          <label>날짜</label>
+          <input type="date" class="edit-input" id="cal-sch-date">
+        </div>
+        <div class="edit-field">
+          <label>카테고리</label>
+          <div class="select-wrap">
+            <select class="edit-select" id="cal-sch-category">
+              <option value="">선택</option>
+              <option value="교육">교육</option>
+              <option value="면담">면담</option>
+              <option value="일정">일정</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+        </div>
+        <div class="edit-field">
+          <label>내용</label>
+          <input type="text" class="edit-input" id="cal-sch-content" placeholder="일정 내용 입력">
+        </div>
+      </div>
+    </div>
+    <div class="edit-modal-btns">
+      <button type="button" class="edit-m-cancel" onclick="closeCalAddModal()">취소</button>
+      <button type="button" class="edit-m-save" id="cal-add-save" onclick="saveCalAdd()">저장</button>
+    </div>
+  </div>
+</div>
+
 <!-- ══════════ 삭제 확인 모달 ══════════ -->
 <div class="modal-bg" id="deleteConfirm" style="display:none;">
   <div class="modal-box">
@@ -1850,6 +1925,25 @@ function switchPage(page){
 }
 
 // ════ ATTENDANCE ════
+// v17: 메인 폼과 달력 '근태/일정 추가' 모달이 같은 검증·저장 규칙을 쓴다
+function validateAttendanceInput(name, startDate, endDate, type){
+  if(!name||!startDate||!type) return {ok:false, msg:'필수 항목을 입력해주세요'};
+  // 연차는 종료날짜 필수, 다른 항목은 시작날짜만 필수
+  if(type === '연차' && !endDate) return {ok:false, msg:'연차는 종료날짜를 선택해주세요'};
+  // 연차가 아니면 endDate를 startDate와 같게 설정
+  let finalEndDate = type === '연차' ? endDate : startDate;
+  // 종료일시가 시작일시보다 빠르면 시작일시와 동일하게 보정
+  if(finalEndDate < startDate) finalEndDate = startDate;
+  return {ok:true, endDate:finalEndDate};
+}
+
+function insertAttendanceRecord(name, startDate, endDate, type, content){
+  const v = validateAttendanceInput(name, startDate, endDate, type);
+  if(!v.ok){ showToast(v.msg,'err'); return false; }
+  attData.push({id:Date.now(),name,startDate,endDate:v.endDate,type,content});
+  return true;
+}
+
 function addAttendance(){
   const name = document.getElementById('att-name').value.trim();
   const startDate = document.getElementById('att-start-date').value;
@@ -1857,26 +1951,8 @@ function addAttendance(){
   const type = document.getElementById('att-type').value;
   const content = document.getElementById('att-content').value.trim() || '';
   
-  if(!name||!startDate||!type){
-    showToast('필수 항목을 입력해주세요','err');
-    return;
-  }
+  if(!insertAttendanceRecord(name, startDate, endDate, type, content)) return;
   
-  // 연차는 종료날짜 필수, 다른 항목은 시작날짜만 필수
-  if(type === '연차' && !endDate){
-    showToast('연차는 종료날짜를 선택해주세요','err');
-    return;
-  }
-  
-  // 연차가 아니면 endDate를 startDate와 같게 설정
-  let finalEndDate = type === '연차' ? endDate : startDate;
-  
-  // 종료일시가 시작일시보다 빠르면 시작일시와 동일하게 보정
-  if(finalEndDate < startDate){
-    finalEndDate = startDate;
-  }
-  
-  attData.push({id:Date.now(),name,startDate,endDate:finalEndDate,type,content});
   clearAttForm();
   saveDataToStorage();
   loadData();
@@ -2020,16 +2096,22 @@ function renderAttTable(list){
 }
 
 // ════ SCHEDULE ════
+// v17: 메인 폼과 달력 '근태/일정 추가' 모달이 같은 검증·저장 규칙을 쓴다
+function insertScheduleRecord(name, date, category, content){
+  if(!name||!date||!category){
+    showToast('필수 항목을 입력해주세요','err');
+    return false;
+  }
+  schData.push({id:Date.now(),name,date,category,content});
+  return true;
+}
+
 function addSchedule(){
   const name=document.getElementById('sch-name').value.trim();
   const date=document.getElementById('sch-date').value;
   const category=document.getElementById('sch-category').value;
   const content=document.getElementById('sch-content')?.value.trim()||'';
-  if(!name||!date||!category){
-    showToast('필수 항목을 입력해주세요','err');
-    return;
-  }
-  schData.push({id:Date.now(),name,date,category,content});
+  if(!insertScheduleRecord(name, date, category, content)) return;
   clearSchForm();
   saveDataToStorage();
   loadData();
@@ -2440,18 +2522,19 @@ function renderUnifiedCalendar(){
     eventHtml += attEvents.map(e=>{
       const miss = isThisWeekCardMiss(e);
       const tip = `[근태] ${e.name} - ${e.type}${e.content ? ' (' + e.content + ')' : ''}`;
-      return `<div class="cal-ev cal-ev-att${miss ? ' miss' : ''}" title="${tip}">${e.name} ${e.type}${e.content ? ' (' + e.content + ')' : ''}</div>`;
+      return `<div class="cal-ev cal-ev-att${miss ? ' miss' : ''}" title="${tip}" onclick="event.stopPropagation()">${e.name} ${e.type}${e.content ? ' (' + e.content + ')' : ''}</div>`;
     }).join('');
     eventHtml += schEvents.map(e=>{
       const tip = `[${e.category}] ${e.name}${e.content ? ' - ' + e.content : ''}`;
-      return `<div class="cal-ev ${catClass[e.category]||'ev-etc'}" title="${tip}">${e.name}${e.content ? ' - ' + e.content : ''}</div>`;
+      return `<div class="cal-ev ${catClass[e.category]||'ev-etc'}" title="${tip}" onclick="event.stopPropagation()">${e.name}${e.content ? ' - ' + e.content : ''}</div>`;
     }).join('');
     
     const col = (fd + d - 1) % 7; // 0=일 ... 6=토
     const shiftHead = shiftViewOn ? shiftHeadHtml(date) : '';
     const shiftTip = shiftViewOn ? shiftTitleText(date) : '';
     const cellTip = [allEventsInfo.trim(), shiftTip].filter(Boolean).join('\n');
-    html+=`<div class="cal-cell ${date===today?'today':''}" title="${cellTip}">
+    // v17: 날짜 칸 빈 곳을 누르면 그 날짜로 '근태 / 일정 추가' 모달이 열린다 (칸 안 이벤트 배지는 stopPropagation으로 제외)
+    html+=`<div class="cal-cell ${date===today?'today':''}" title="${cellTip}" onclick="onCalCellClick(event, '${date}')">
       <div class="cell-top">
         <span class="cell-num ${col===0?'sun':col===6?'sat':''} ${date===today?'today-num':''}">${d}</span>
         ${shiftHead}
@@ -2514,6 +2597,100 @@ function calToday(){
   renderUnifiedCalendar();
 }
 
+// ════ v17: 달력에서 직접 추가 (근태 / 일정 모달) ════
+let calAddTab = 'att';
+
+function calAddDayName(iso){
+  const p = String(iso||'').split('-').map(Number);
+  if(p.length !== 3 || !p[0] || !p[1] || !p[2]) return '';
+  return ['일','월','화','수','목','금','토'][new Date(Date.UTC(p[0], p[1]-1, p[2])).getUTCDay()];
+}
+
+function openCalAddModal(dateStr, tab){
+  const date = dateStr || getTodayKR();
+  const modal = document.getElementById('cal-add-modal');
+  if(!modal) return;
+  // 열 때마다 입력값 초기화 + 클릭한 날짜로 시작날짜·날짜 채움
+  const attName = document.getElementById('cal-att-name');
+  if(attName) attName.value = '';
+  const attStart = document.getElementById('cal-att-start-date');
+  if(attStart) attStart.value = date;
+  const attEnd = document.getElementById('cal-att-end-date');
+  if(attEnd) attEnd.value = date;
+  const attType = document.getElementById('cal-att-type');
+  if(attType) attType.value = '';
+  const attContent = document.getElementById('cal-att-content');
+  if(attContent) attContent.value = '';
+  const schName = document.getElementById('cal-sch-name');
+  if(schName) schName.value = '';
+  const schDate = document.getElementById('cal-sch-date');
+  if(schDate) schDate.value = date;
+  const schCategory = document.getElementById('cal-sch-category');
+  if(schCategory) schCategory.value = '';
+  const schContent = document.getElementById('cal-sch-content');
+  if(schContent) schContent.value = '';
+  const dateEl = document.getElementById('cal-add-date');
+  if(dateEl) dateEl.textContent = `${date} (${calAddDayName(date)})`;
+  setCalAddTab(tab === 'sch' ? 'sch' : 'att');
+  toggleCalAttEndDate();
+  modal.style.display = 'flex';
+  const focusEl = document.getElementById(calAddTab === 'sch' ? 'cal-sch-name' : 'cal-att-name');
+  if(focusEl) setTimeout(()=>{ try{ focusEl.focus(); }catch(e){} }, 30);
+}
+
+function closeCalAddModal(){
+  const modal = document.getElementById('cal-add-modal');
+  if(modal) modal.style.display = 'none';
+}
+
+function setCalAddTab(tab){
+  calAddTab = tab === 'sch' ? 'sch' : 'att';
+  const attOn = calAddTab === 'att';
+  const tabAtt = document.getElementById('cal-add-tab-att'), tabSch = document.getElementById('cal-add-tab-sch');
+  if(tabAtt){ tabAtt.classList.toggle('active', attOn); tabAtt.setAttribute('aria-selected', attOn ? 'true' : 'false'); }
+  if(tabSch){ tabSch.classList.toggle('active', !attOn); tabSch.setAttribute('aria-selected', !attOn ? 'true' : 'false'); }
+  const paneAtt = document.getElementById('cal-add-pane-att'), paneSch = document.getElementById('cal-add-pane-sch');
+  if(paneAtt) paneAtt.style.display = attOn ? '' : 'none';
+  if(paneSch) paneSch.style.display = attOn ? 'none' : '';
+}
+
+function toggleCalAttEndDate(){
+  const sel = document.getElementById('cal-att-type');
+  const grp = document.getElementById('cal-att-end-date-group');
+  if(!sel || !grp) return;
+  grp.style.display = sel.value === '연차' ? 'flex' : 'none';
+}
+
+function saveCalAdd(){
+  if(calAddTab === 'sch'){
+    const name = document.getElementById('cal-sch-name').value.trim();
+    const date = document.getElementById('cal-sch-date').value;
+    const category = document.getElementById('cal-sch-category').value;
+    const content = document.getElementById('cal-sch-content').value.trim() || '';
+    if(!insertScheduleRecord(name, date, category, content)) return;
+    closeCalAddModal();
+    saveDataToStorage();
+    loadData();
+    showToast('일정이 등록되었습니다','ok');
+  } else {
+    const name = document.getElementById('cal-att-name').value.trim();
+    const startDate = document.getElementById('cal-att-start-date').value;
+    const endDate = document.getElementById('cal-att-end-date').value;
+    const type = document.getElementById('cal-att-type').value;
+    const content = document.getElementById('cal-att-content').value.trim() || '';
+    if(!insertAttendanceRecord(name, startDate, endDate, type, content)) return;
+    closeCalAddModal();
+    saveDataToStorage();
+    loadData();
+    showToast('근태가 등록되었습니다','ok');
+  }
+}
+
+function onCalCellClick(e, dateStr){
+  if(e && e.target && e.target.closest && e.target.closest('.cal-ev')) return;
+  openCalAddModal(dateStr, 'att');
+}
+
 // ════ DATA ════
 // ════ DATA ════
 function saveDataToStorage(){
@@ -2564,15 +2741,17 @@ function loadData(){
   document.getElementById('badge-tr').textContent=trData.length;
   document.getElementById('badge-notice').textContent=noticeData.length;
   
-  document.getElementById('att-total').textContent=attData.length;
-  document.getElementById('att-vacation').textContent=attData.filter(r=>r.type==='연차').length;
-  document.getElementById('att-halfday').textContent=attData.filter(r=>r.type.includes('반차')).length;
-  document.getElementById('att-cardmiss').textContent=attData.filter(r=>r.type.includes('미기찰')).length;
+  // v17: 개인 근태 등록·일정 등록 화면의 상단 KPI 카드 제거 — 카드가 없어도 null 오류 없이 조용히 건너뛴다
+  const setStatText = (id, val) => { const el = document.getElementById(id); if(el) el.textContent = val; };
+  setStatText('att-total', attData.length);
+  setStatText('att-vacation', attData.filter(r=>r.type==='연차').length);
+  setStatText('att-halfday', attData.filter(r=>r.type.includes('반차')).length);
+  setStatText('att-cardmiss', attData.filter(r=>r.type.includes('미기찰')).length);
   
-  document.getElementById('sch-total').textContent=schData.length;
-  document.getElementById('sch-edu').textContent=schData.filter(r=>r.category==='교육').length;
-  document.getElementById('sch-interview').textContent=schData.filter(r=>r.category==='면담').length;
-  document.getElementById('sch-schedule').textContent=schData.filter(r=>r.category==='일정').length;
+  setStatText('sch-total', schData.length);
+  setStatText('sch-edu', schData.filter(r=>r.category==='교육').length);
+  setStatText('sch-interview', schData.filter(r=>r.category==='면담').length);
+  setStatText('sch-schedule', schData.filter(r=>r.category==='일정').length);
   
   document.getElementById('cnt-eq').textContent=trData.filter(r=>r.type==='설비').length;
   document.getElementById('cnt-sol').textContent=trData.filter(r=>r.type==='조액').length;
@@ -3718,7 +3897,12 @@ window.onload=async ()=>{
     if(btn && window.innerWidth <= 900) document.body.classList.remove('sb-open');
   });
   window.addEventListener('keydown', function(e){
-    if(e.key === 'Escape') document.body.classList.remove('sb-open');
+    if(e.key === 'Escape'){
+      document.body.classList.remove('sb-open');
+      // v17: 달력 '근태 / 일정 추가' 모달도 Escape로 닫기
+      var cam = document.getElementById('cal-add-modal');
+      if(cam && cam.style.display !== 'none') cam.style.display = 'none';
+    }
   });
 })();
 </script>
