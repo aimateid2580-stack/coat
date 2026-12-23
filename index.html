@@ -822,11 +822,11 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
       <span class="nav-txt">일정 등록</span>
       <span class="nav-badge" id="badge-sch">0</span>
     </button>
-    <button class="nav-btn" onclick="switchPage('calendar')">
+    <button class="nav-btn active" onclick="switchPage('calendar')">
       <span class="nav-icon"><svg class="ic"><use href="#i-calendar-check"></use></svg></span>
       <span class="nav-txt">근태/일정 현황 달력</span>
     </button>
-    <button class="nav-btn active" onclick="switchPage('trouble')">
+    <button class="nav-btn" onclick="switchPage('trouble')">
       <span class="nav-icon"><svg class="ic"><use href="#i-alert-triangle"></use></svg></span>
       <span class="nav-txt">TROUBLE 내역취합</span>
       <span class="nav-badge" id="badge-tr">0</span>
@@ -848,8 +848,8 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
       <svg class="ic"><use href="#i-menu"></use></svg>
     </button>
     <div class="topbar-head">
-      <div class="topbar-title" id="pageTitle">TROUBLE 내역취합</div>
-      <div class="topbar-crumb" id="pageCrumb">설비·조액·공정 트러블과 조치 사항을 기록합니다</div>
+      <div class="topbar-title" id="pageTitle">근태/일정 현황 달력</div>
+      <div class="topbar-crumb" id="pageCrumb">월별 근태·일정을 한눈에 확인합니다</div>
     </div>
     <div class="topbar-right">
       <div class="topbar-chip" id="topbarDate">—</div>
@@ -1050,7 +1050,7 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
     </section>
 
     <!-- ═══ 근태/일정 현황 달력 ═══ -->
-    <section class="page" id="calendar">
+    <section class="page active" id="calendar">
 
       <div class="today-banner" id="today-schedule-section">
         <div class="today-banner-hd">
@@ -1099,7 +1099,7 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
     </section>
 
     <!-- ═══ TROUBLE 내역취합 ═══ -->
-    <section class="page active" id="trouble">
+    <section class="page" id="trouble">
 
       <div class="tr-stat-bar">
         <div class="tr-stat-pill">
@@ -1503,7 +1503,7 @@ function isThisWeekCardMiss(r){
   return d>=start && d<=end;
 }
 
-let currentPage = 'attendance';
+let currentPage = 'calendar';
 let editingId = null;
 let editingType = null;
 let deleteId = null;
@@ -2316,6 +2316,8 @@ function loadData(){
     renderAttTable(attData);
   } else if(currentPage==='schedule'){
     renderSchTable(schData);
+  } else if(currentPage==='calendar'){
+    renderUnifiedCalendar();
   } else if(currentPage==='trouble'){
     applyTROUBLEFilters();
   } else if(currentPage==='notice'){
@@ -2847,13 +2849,16 @@ function deleteNotice(id){
   });
 }
 
+// 첫 화면(근태/일정 현황 달력)을 데이터 로드 전에도 즉시 그려 빈 화면 깜빡임을 막는다
+renderUnifiedCalendar();
+
 window.onload=async ()=>{
   const today = getTodayKR();
   document.getElementById('att-start-date').value=today;
   document.getElementById('att-end-date').value=today;
   document.getElementById('sch-date').value=today;
   document.getElementById('tr-date').value=today;
-  currentPage = 'trouble';
+  currentPage = 'calendar';
   
   // 클라우드(Firebase)에서 데이터 복원, 실패 시 로컬 캐시 사용
   const hasStoredData = await loadDataFromStorage();
