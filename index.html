@@ -123,6 +123,9 @@ body{
 
 /* ═══════════ MAIN / TOPBAR ═══════════ */
 .main{flex:1; min-width:0; display:flex; flex-direction:column; overflow:hidden; background:var(--bg);}
+/* v15: 달력 화면의 바탕(카드 뒤쪽 페이지 배경)을 순수 흰색(#ffffff)으로 — 카드는 1px #e2e8f0 테두리로 구분 */
+body:has(#calendar.active){background:#ffffff;}
+body:has(#calendar.active) .main{background:#ffffff;}
 .topbar{
   height:var(--topbar-h); flex-shrink:0; display:flex; align-items:center; gap:16px;
   padding:0 28px; background:rgba(255,255,255,.92);
@@ -366,13 +369,14 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
 .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); grid-auto-rows:minmax(118px,auto); gap:8px;}
 /* v10: 날짜 칸 테두리를 또렷한 뮤트 슬레이트(#cfd8e3)로 — 빈 칸(.other)은 한 톤 옅게(#e5ebf2) */
 /* v14: 날짜 칸 높이 98px → 118px (조금 더 여유있는 칸) */
+/* v15: 날짜 칸 바탕을 순수 흰색(#ffffff)으로 — 빈 칸(.other)도 흰색, 테두리(#e5ebf2)로만 구분 */
 .cal-cell{
-  min-height:118px; background:var(--surface-2); border:1px solid #cfd8e3; border-radius:10px;
+  min-height:118px; background:#ffffff; border:1px solid #cfd8e3; border-radius:10px;
   padding:7px 8px 8px; overflow:hidden; transition:border-color .14s, box-shadow .14s, background .14s;
 }
 .cal-cell:hover{border-color:#b6c2d2; background:#fff; box-shadow:var(--sh-xs);}
 .cal-cell.today{border-color:var(--cobalt); background:linear-gradient(180deg,#eff4ff,#fff 72%); box-shadow:0 0 0 1px var(--cobalt);}
-.cal-cell.other{background:#f3f6fa; border-color:#e5ebf2; pointer-events:none;}
+.cal-cell.other{background:#ffffff; border-color:#e5ebf2; pointer-events:none;}
 .cell-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:3px 4px; margin-bottom:5px; min-height:22px;}
 .cell-num{font-size:12px; font-weight:500; color:var(--text-2); font-variant-numeric:tabular-nums; line-height:1.2; letter-spacing:0;}
 .cell-num.sun{color:#e11d48; font-weight:600;}
@@ -723,38 +727,43 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
   .cal-grid{gap:3px;}
   .cal-week-row{gap:3px;}
   .cal-cell{padding:7px 1px 8px;}
-  .cell-top{flex-wrap:nowrap; gap:0; margin-bottom:5px;}
+  /* v15: 날짜 ↔ 첫 칩 5px · 주 ↔ 야 칩 4px (한 줄 유지 — 칩 좌우 여백을 줄여 확보) */
+  .cell-top{flex-wrap:nowrap; gap:5px; margin-bottom:5px;}
   .cell-num{font-size:11.5px;}
-  .cell-num.today-num{min-width:20px; height:20px; padding:0 4px; font-size:11px;}
-  .sh-set{gap:0;}
-  .sh-chip{height:16px; padding:0 1px; gap:3px; font-size:8.5px; letter-spacing:0;}
+  .cell-num.today-num{min-width:20px; height:20px; padding:0 2px; font-size:11px;}
+  .sh-set{gap:4px;}
+  .sh-chip{height:16px; padding:0; gap:3px; font-size:8.5px; letter-spacing:0;}
   .sh-chip .sh-who{font-size:8.5px;}
   .sh-chip .sh-k{width:11px; height:11px; font-size:7px;}
-  .sh-chip .sh-dot{height:12px; padding:0 3px; font-size:8px;}
-  .sh-chip.sh-only .sh-dot{height:13px; padding:0 4px; font-size:8px;}
+  .sh-chip .sh-dot{height:12px; padding:0 2px; font-size:8px;}
+  .sh-chip.sh-only .sh-dot{height:13px; padding:0 3px; font-size:8px;}
 }
-/* 1700px 이상: 한 줄 그대로, 칩 글자만 10px로 키움 */
+/* 1700px 이상: 한 줄 그대로, 칩 글자만 10px로 키우고 날짜↔칩 10px · 주↔야 8px로 넉넉히 */
 @media (min-width:1700px){
-  .sh-chip{font-size:10px; padding:0 2px 0 3px; gap:4px;}
+  .cell-top{gap:10px;}
+  .sh-set{gap:8px;}
+  .sh-chip{font-size:10px; padding:0 1px; gap:3px;}
   .sh-chip .sh-who{font-size:10px;}
   .sh-chip .sh-k{width:13px; height:13px; font-size:8px;}
-  .sh-chip .sh-dot{height:13px; padding:0 3.5px; font-size:8.5px;}
-  .sh-chip.sh-only .sh-dot{height:15px; padding:0 5px; font-size:9px;}
+  .sh-chip .sh-dot{height:13px; padding:0 3px; font-size:8.5px;}
+  .sh-chip.sh-only .sh-dot{height:15px; padding:0 4px; font-size:9px;}
 }
 /* 641~1439px(820·1024·1180·1280·1366): 폭이 모자라 날짜 아래에 칩이 한 줄에 하나씩 세로로 */
 @media (min-width:641px) and (max-width:1439px){
-  .cell-top{align-items:flex-start;}
-  .cal-cell{padding-left:3px; padding-right:3px;}
-  .sh-set{flex-direction:column; align-items:flex-start; gap:2px;}
-  .sh-chip{height:15px; font-size:8px; letter-spacing:0; padding:0 1px; gap:3px;}
+  /* v15: 날짜 ↔ 칩 6px · 주 ↔ 야 세로 3px (칩 좌우 여백 0으로 줄여 760px에서도 잘림 0) */
+  .cell-top{align-items:flex-start; column-gap:6px; row-gap:3px;}
+  .cal-cell{padding-left:2px; padding-right:2px;}
+  .sh-set{flex-direction:column; align-items:flex-start; gap:3px;}
+  .sh-chip{height:15px; font-size:8px; letter-spacing:0; padding:0; gap:3px;}
   .sh-chip .sh-who{font-size:8px;}
   .sh-chip .sh-k{width:11px; height:11px; font-size:7px;}
   .sh-chip .sh-dot{height:11px; padding:0 2.5px; font-size:7.5px;}
 }
 /* ≤640px(폰): 이름이 안 들어가므로 조 배지만 (배경·테두리 없이) */
 @media (max-width:640px){
-  .cell-top{flex-wrap:wrap; gap:2px 3px; margin-bottom:4px;}
-  .sh-set{flex-wrap:wrap; gap:2px;}
+  /* v15: 폰은 조 배지만 — 날짜↔칩·칩 사이 4px로 살짝 여유 */
+  .cell-top{flex-wrap:wrap; gap:2px 4px; margin-bottom:4px;}
+  .sh-set{flex-wrap:wrap; gap:2px 4px;}
   .cell-top .sh-chip{background:transparent; border-color:transparent; border-width:0; padding:0; height:auto; gap:1px;}
   .cell-top .sh-chip .sh-who{display:none;}
   .cell-top .sh-chip .sh-k{width:10px; height:10px; font-size:7px;}
