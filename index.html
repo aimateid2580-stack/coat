@@ -363,10 +363,11 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
 .cal-week-lbl{text-align:center; font-size:11px; font-weight:500; letter-spacing:.03em; color:#64748b; padding:3px 0;}
 .cal-week-lbl.sun{color:#e11d48; font-weight:600;}
 .cal-week-lbl.sat{color:var(--cobalt); font-weight:600;}
-.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); grid-auto-rows:minmax(98px,auto); gap:8px;}
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); grid-auto-rows:minmax(118px,auto); gap:8px;}
 /* v10: 날짜 칸 테두리를 또렷한 뮤트 슬레이트(#cfd8e3)로 — 빈 칸(.other)은 한 톤 옅게(#e5ebf2) */
+/* v14: 날짜 칸 높이 98px → 118px (조금 더 여유있는 칸) */
 .cal-cell{
-  min-height:98px; background:var(--surface-2); border:1px solid #cfd8e3; border-radius:10px;
+  min-height:118px; background:var(--surface-2); border:1px solid #cfd8e3; border-radius:10px;
   padding:7px 8px 8px; overflow:hidden; transition:border-color .14s, box-shadow .14s, background .14s;
 }
 .cal-cell:hover{border-color:#b6c2d2; background:#fff; box-shadow:var(--sh-xs);}
@@ -417,10 +418,11 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
   display:inline-flex; align-items:center; justify-content:center; height:13px; min-width:13px; padding:0 3.5px; border-radius:3px;
   border:1px solid transparent;
   font-size:8.5px; font-weight:500; line-height:1; letter-spacing:0; flex-shrink:0; white-space:nowrap;
+  color:#111111;
 }
-.sh-dot.tm-A{background:#dce6db; border-color:#b4c7b2; color:#253d23;}
-.sh-dot.tm-B{background:#eadfca; border-color:#ccb899; color:#473620;}
-.sh-dot.tm-C{background:#d8e1ec; border-color:#b0c0d4; color:#21374f;}
+.sh-dot.tm-A{background:#dce6db; border-color:#b4c7b2; color:#111111;}
+.sh-dot.tm-B{background:#eadfca; border-color:#ccb899; color:#111111;}
+.sh-dot.tm-C{background:#d8e1ec; border-color:#b0c0d4; color:#111111;}
 
 /* 날짜 옆 인라인 칩 묶음: 주간(웜 스톤 테두리) = 주 + 반장님 + 조 배지 / 야간(쿨 슬레이트 테두리) = 야 + 반장님 + 조 배지
    — 배경 없이 테두리만 둘러 근태·일정 배지와 구분되고, 조 배지는 A/B/C 개별 저채도 색 */
@@ -430,14 +432,14 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
   border:1px solid transparent; font-size:9px; font-weight:500; line-height:1; letter-spacing:0;
   white-space:nowrap; flex-shrink:0;
 }
-.sh-chip .sh-who{font-size:9px; font-weight:500; line-height:1; letter-spacing:0;}
+.sh-chip .sh-who{font-size:9px; font-weight:500; line-height:1; letter-spacing:0; color:#111111;}
 /* 주/야 접두: 동그라미 1px 테두리(9차) — 배경 투명, 주간=웜 스톤 / 야간=쿨 슬레이트. 평일 칩 안·주말 단독 칩 모두 같은 동그라미 */
 .sh-chip .sh-k{display:inline-flex; align-items:center; justify-content:center; width:12px; height:12px; margin-right:-1px; border-radius:50%; border:1px solid transparent; font-size:7.5px; font-weight:500; line-height:1; letter-spacing:0; flex-shrink:0;}
-/* 바깥 칩은 배경 없이 테두리만(8차: 주간=웜 스톤 테두리 · 야간=쿨 슬레이트 테두리) · v10: 굵은 볼드 대신 500 + 진한 잉크 */
-.sh-chip.sh-day{background:transparent; border-color:#d8d1c4; color:#3a3329;}
-.sh-chip.sh-night{background:transparent; border-color:#c8d2de; color:#2c3744;}
-.sh-chip.sh-day .sh-k{color:#5a4c37; border-color:#c9bfa9;}
-.sh-chip.sh-night .sh-k{color:#2c4257; border-color:#aebfd1;}
+/* 바깥 칩은 배경 없이 테두리만(8차: 주간=웜 스톤 테두리 · 야간=쿨 슬레이트 테두리) · v10: 굵은 볼드 대신 500 + 진한 잉크 · v14: 글씨를 또렷한 검정(#111111)으로 */
+.sh-chip.sh-day{background:transparent; border-color:#d8d1c4; color:#111111;}
+.sh-chip.sh-night{background:transparent; border-color:#c8d2de; color:#111111;}
+.sh-chip.sh-day .sh-k{color:#111111; border-color:#c9bfa9;}
+.sh-chip.sh-night .sh-k{color:#111111; border-color:#aebfd1;}
 .sh-chip .sh-dot{height:12px; padding:0 3px; font-size:8px;}
 /* 주말(반장 휴무): 조 배지 두 개만 */
 .sh-chip.sh-only{background:transparent; border-color:transparent; padding:0; height:auto; gap:2px;}
@@ -862,6 +864,8 @@ tbody tr:hover td.actions .icon-btn{opacity:1;}
 .st-table tbody tr:last-child td{border-bottom:none;}
 .st-num{text-align:right; font-variant-numeric:tabular-nums; color:#334155;}
 .st-total{text-align:right; font-variant-numeric:tabular-nums; font-weight:600; color:#0f172a;}
+/* v14: 연차/반차 순위표의 핵심 지표 '사용 일수' — 본문 값과 같은 무게 600으로 또렷하게 (td 기본 500보다 우선) */
+.st-table td.st-days{text-align:right; font-variant-numeric:tabular-nums; font-weight:600; color:#0f172a;}
 .st-rank-row{cursor:pointer;}
 .st-rank-row:hover td{background:#fbfcfe;}
 .st-rank-row.sel td{background:#f1f5fa;}
@@ -3298,13 +3302,15 @@ function computeStatsData(){
   if(mode === 'missed'){
     rows.sort((a, b) => (b.total - a.total) || a.label.localeCompare(b.label, 'ko'));
   } else {
-    rows.sort((a, b) => (b.total - a.total) || (b.days - a.days) || a.label.localeCompare(b.label, 'ko'));
+    // v14: 연차/반차는 건수가 아니라 사용 일수 우선 (동일 일수면 건수 내림차순 · 이름 오름차순)
+    rows.sort((a, b) => (b.days - a.days) || (b.total - a.total) || a.label.localeCompare(b.label, 'ko'));
   }
-  // 동점은 같은 순위 (1, 2, 2, 4)
+  // 동점은 같은 순위 (1, 2, 2, 4) — 미기찰은 건수, 연차/반차는 사용 일수 기준
   let prevMetric = null, prevRank = 0;
   rows.forEach((g, i) => {
-    if(prevMetric !== null && g.total === prevMetric) g.rank = prevRank;
-    else { g.rank = i + 1; prevRank = g.rank; prevMetric = g.total; }
+    const metric = (mode === 'missed') ? g.total : g.days;
+    if(prevMetric !== null && metric === prevMetric) g.rank = prevRank;
+    else { g.rank = i + 1; prevRank = g.rank; prevMetric = metric; }
   });
 
   const totalDays = Math.round(rows.reduce((s, g) => s + g.days, 0) * 10) / 10;
@@ -3349,17 +3355,19 @@ function renderStatsKpis(st){
     const halfPm = recs.filter(r => r.type === '오후반차').length;
     const time = recs.filter(r => r.type === '시간차').length;
     const annualDays = Math.round(recs.reduce((s, r) => s + (r.type === '연차' ? statsLeaveDays(r) : 0), 0) * 10) / 10;
+    // v14: 반차 일수 = 반차 건수 × 0.5일 (오전·오후 모두)
+    const halfDays = Math.round(recs.reduce((s, r) => s + (String(r.type || '').includes('반차') ? statsLeaveDays(r) : 0), 0) * 10) / 10;
     const top = st.rows[0];
-    const tie = top ? st.rows.filter(r => r.total === top.total).length : 0;
+    const tie = top ? st.rows.filter(r => r.days === top.days).length : 0;
     kpis.className = 'st-kpis cols-5';
     kpis.innerHTML = [
-      statsKpiHtml('총 사용', `${recs.length}<span class="st-kpi-unit">건</span>`, `예상 ${statsFmtDays(st.totalDays)}일 · 대상 ${st.rows.length}명`),
-      statsKpiHtml('연차', `${annual}<span class="st-kpi-unit">건</span>`, `${statsFmtDays(annualDays)}일`),
-      statsKpiHtml('반차', `${half}<span class="st-kpi-unit">건</span>`, `오전 ${halfAm} · 오후 ${halfPm}`),
+      statsKpiHtml('총 사용', `${statsFmtDays(st.totalDays)}<span class="st-kpi-unit">일</span>`, `총 ${recs.length}건 · 대상 ${st.rows.length}명`),
+      statsKpiHtml('연차', `${statsFmtDays(annualDays)}<span class="st-kpi-unit">일</span>`, `${annual}건`),
+      statsKpiHtml('반차', `${statsFmtDays(halfDays)}<span class="st-kpi-unit">일</span>`, `${half}건 (오전 ${halfAm} · 오후 ${halfPm})`),
       statsKpiHtml('시간차', `${time}<span class="st-kpi-unit">건</span>`, '일수 환산 제외'),
       statsKpiHtml('최다 사용',
         top ? `<span class="st-kpi-name">${statsEsc(top.label)}</span>` : '—',
-        top ? `${top.total}건 · ${statsFmtDays(top.days)}일${tie > 1 ? ` · 공동 ${tie}명` : ''}` : '기록 없음')
+        top ? `${statsFmtDays(top.days)}일 · ${top.total}건${tie > 1 ? ` · 공동 ${tie}명` : ''}` : '기록 없음')
     ].join('');
   }
 }
@@ -3376,7 +3384,7 @@ function renderStatsRanking(st){
   title.textContent = isMissed ? '미기찰 순위' : '연차/반차 순위';
   note.textContent = isMissed
     ? `총 ${st.records.length}건 · ${st.rows.length}명`
-    : `총 ${st.records.length}건 · ${st.rows.length}명 · 예상 ${statsFmtDays(st.totalDays)}일 (반차 0.5일, 시간차 제외)`;
+    : `총 ${st.records.length}건 · ${st.rows.length}명 · 사용 일수 ${statsFmtDays(st.totalDays)}일 (반차 0.5일, 시간차 제외)`;
   head.innerHTML = isMissed
     ? `<tr>
         <th style="width:74px;">순위</th>
@@ -3392,8 +3400,8 @@ function renderStatsRanking(st){
         <th style="width:74px; text-align:right;">연차</th>
         <th style="width:74px; text-align:right;">반차</th>
         <th style="width:80px; text-align:right;">시간차</th>
-        <th style="width:92px; text-align:right;">합계(건)</th>
-        <th style="width:96px; text-align:right;">예상 일수</th>
+        <th style="width:76px; text-align:right;">건수</th>
+        <th style="width:100px; text-align:right;">사용 일수</th>
         <th style="width:24%;">분포</th>
       </tr>`;
   if(!st.rows.length){
@@ -3404,9 +3412,11 @@ function renderStatsRanking(st){
   }
   table.style.display = '';
   empty.style.display = 'none';
-  const maxVal = Math.max(...st.rows.map(g => g.total), 1);
+  // v14: 막대 비율 — 미기찰은 건수, 연차/반차는 사용 일수 기준
+  const maxVal = Math.max(...st.rows.map(g => isMissed ? g.total : g.days), 1);
   body.innerHTML = st.rows.map(g => {
-    const pct = Math.max(0, Math.round(g.total / maxVal * 1000) / 10);
+    const metric = isMissed ? g.total : g.days;
+    const pct = Math.max(0, Math.round(metric / maxVal * 1000) / 10);
     const sel = statsState.person === g.key ? ' sel' : '';
     const top1 = g.rank === 1 ? ' top1' : '';
     const cls = `st-rank${g.rank <= 3 ? ' r' + g.rank : ''}`;
@@ -3418,8 +3428,8 @@ function renderStatsRanking(st){
       : `<td class="st-num">${g.annual}</td>
          <td class="st-num">${g.half}</td>
          <td class="st-num">${g.time}</td>
-         <td class="st-total">${g.total}</td>
-         <td class="st-num">${statsFmtDays(g.days)}일</td>`;
+         <td class="st-num">${g.total}</td>
+         <td class="st-days">${statsFmtDays(g.days)}일</td>`;
     return `<tr class="st-rank-row${sel}${top1}" data-key="${statsEsc(g.key)}" tabindex="0" title="클릭하면 아래 상세 내역을 이 사람만 표시합니다"
         onclick="toggleStatsPerson(this.dataset.key)"
         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleStatsPerson(this.dataset.key);}">
@@ -3600,25 +3610,27 @@ function exportStatsExcel(){
   }
   const isMissed = st.mode === 'missed';
   const wb = XLSX.utils.book_new();
+  // v14: 연차/반차 엑셀은 표와 같은 순서 — 사용 일수 우선 정렬(동일 일수면 건수↓ · 이름↑)과 일수 기준 공동 순위
   const rankRows = st.rows.map(g => isMissed ? {
     '순위': g.rank, '이름': g.label, '출근미기찰': g.attStart, '퇴근미기찰': g.attEnd, '합계': g.total
   } : {
     '순위': g.rank, '이름': g.label, '연차': g.annual, '반차': g.half, '시간차': g.time,
-    '합계(건)': g.total, '예상 일수': g.days
+    '건수': g.total, '사용 일수': g.days
   });
   const wsRank = XLSX.utils.json_to_sheet(rankRows);
   wsRank['!cols'] = isMissed
     ? [{wch:7}, {wch:16}, {wch:12}, {wch:12}, {wch:9}]
-    : [{wch:7}, {wch:16}, {wch:8}, {wch:8}, {wch:8}, {wch:10}, {wch:10}];
+    : [{wch:7}, {wch:16}, {wch:8}, {wch:8}, {wch:8}, {wch:8}, {wch:10}];
   XLSX.utils.book_append_sheet(wb, wsRank, '순위');
 
+  const daysCol = isMissed ? '예상 일수' : '사용 일수';
   const detailRows = st.detailAll.map(r => {
     const s = statsRecStart(r), e = statsRecEnd(r) || s;
     return {
       '날짜': (e && e !== s) ? `${s} ~ ${e}` : s,
       '이름': statsDisplayName(r.name),
       '유형': r.type || '',
-      '예상 일수': isMissed ? '' : statsLeaveDays(r),
+      [daysCol]: isMissed ? '' : statsLeaveDays(r),
       '내용': r.content || '',
       '원문 이름': (statsCleanName(r.name) && statsCleanName(r.name) !== statsDisplayName(r.name)) ? statsCleanName(r.name) : ''
     };
